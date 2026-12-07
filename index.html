@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16110E">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Poster 77, CHE 497 graduation project: a short light demonstration of where the heat of the cracked gas goes after E-101A.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%235C3A2A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3E77%3C/text%3E%3C/svg%3E">
+<title>E-101A heat handoff · Poster 77 · Advanced Design of an Ethylene Plant</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235C3A2A'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3E77%3C/text%3E%3C/svg%3E">
+<style>
+:root{--u:1px;--bg:#16110E;--cream:#FFF9F2;--ink:#33261E;--brown:#5C3A2A;--copper:#B8733A;--grey:#8E8177;--glow:#FF7A1E}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--cream);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-user-select:none;user-select:none;cursor:default}
+#stage{position:fixed;inset:0}
+#model{position:absolute;left:0;top:0;bottom:0;background:radial-gradient(ellipse at 45% 45%,#221a15 0%,#16110E 70%)}
+#seam{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#0a0807,#2a221d 45%,#0a0807);box-shadow:inset 0 0 0 1px #000}
+#sheetbox{position:absolute;top:0;bottom:0;right:0;overflow:hidden;background:var(--bg)}
+#sheet{position:absolute;left:0;top:0;display:block}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.outline{filter:invert(1) grayscale(1) brightness(1.15)}
+#ui{position:absolute;inset:0;pointer-events:none}
+#ui > *{position:absolute;opacity:0;transition:none}
+.lab{font-weight:700;color:var(--cream);white-space:nowrap}
+.mtitle{left:calc(var(--u)*26);top:calc(var(--u)*22);font-size:calc(var(--u)*40);font-weight:800;letter-spacing:.01em;color:#F3E6D8}
+.mtitle small{display:block;font-size:calc(var(--u)*17);font-weight:600;color:#B9A99B;letter-spacing:0;margin-top:calc(var(--u)*2)}
+.tag{font-size:calc(var(--u)*19);font-weight:700;padding:calc(var(--u)*3) calc(var(--u)*10);border-radius:calc(var(--u)*20);
+  background:rgba(22,17,14,.82);border:calc(var(--u)*1.5) solid currentColor;white-space:nowrap;transform:translate(-50%,-50%)}
+.card{background:var(--cream);color:var(--ink);border-radius:calc(var(--u)*12);padding:calc(var(--u)*10) calc(var(--u)*18);
+  font-size:calc(var(--u)*27);font-weight:700;white-space:nowrap;border-left:calc(var(--u)*9) solid;box-shadow:0 calc(var(--u)*6) calc(var(--u)*24) rgba(0,0,0,.45)}
+.card b{font-weight:800}
+.caption{font-size:calc(var(--u)*40);font-weight:800;color:#FFF4E6;text-align:center;line-height:1.2;
+  background:rgba(22,17,14,.78);padding:calc(var(--u)*14) calc(var(--u)*30);border-radius:calc(var(--u)*16);transform:translateX(-50%)}
+.prompt,.explain{background:rgba(255,249,242,.97);color:var(--ink);border-radius:calc(var(--u)*16);padding:calc(var(--u)*16) calc(var(--u)*26);
+  box-shadow:0 calc(var(--u)*8) calc(var(--u)*30) rgba(0,0,0,.5);transform:translateX(-50%)}
+.prompt{text-align:center;width:calc(var(--u)*900)}
+.prompt h2,.explain h2{margin:0;font-size:calc(var(--u)*34);line-height:1.2;color:var(--brown)}
+.prompt p{margin:calc(var(--u)*6) 0 0;font-size:calc(var(--u)*21);color:#6E6159;font-weight:600}
+.prompt .bar{height:calc(var(--u)*6);background:#E9DED2;border-radius:3px;margin-top:calc(var(--u)*12);overflow:hidden}
+.prompt .bar i{display:block;height:100%;background:#C98A00;width:100%}
+.explain{width:calc(var(--u)*1120)}
+.explain .fb{font-size:calc(var(--u)*22);font-weight:700;color:#7E5600;margin:calc(var(--u)*6) 0 0}
+.explain ul{margin:calc(var(--u)*10) 0 0;padding-left:calc(var(--u)*24);font-size:calc(var(--u)*22);line-height:1.38;font-weight:500}
+.explain li{margin:calc(var(--u)*3) 0}
+.explain .q{margin:calc(var(--u)*10) 0 0;font-size:calc(var(--u)*17);color:#6E6159}
+.choice{pointer-events:auto;cursor:pointer;background:var(--cream);color:var(--ink);border:calc(var(--u)*3) solid #C98A00;border-radius:calc(var(--u)*18);
+  padding:calc(var(--u)*12) calc(var(--u)*30);text-align:center;font:inherit;font-size:calc(var(--u)*36);font-weight:800;transform:translate(-50%,-100%);
+  box-shadow:0 calc(var(--u)*6) calc(var(--u)*24) rgba(0,0,0,.45)}
+.choice small{display:block;font-size:calc(var(--u)*19);font-weight:600;color:#6E6159}
+.choice.picked{background:#C98A00;color:#fff}.choice.picked small{color:#FFF1D6}
+.badge{width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;background:#7E5600;color:#fff;font-weight:800;font-size:calc(var(--u)*24);
+  display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);box-shadow:0 0 0 calc(var(--u)*4) #FFF9F2}
+.hint{font-size:calc(var(--u)*24);font-weight:700;color:#F1DCC6;text-align:center;background:rgba(22,17,14,.8);padding:calc(var(--u)*8) calc(var(--u)*18);border-radius:calc(var(--u)*14)}
+.hint small{display:block;font-size:calc(var(--u)*16);font-weight:500;color:#A8978A;margin-top:calc(var(--u)*4)}
+.wheel{display:inline-block;width:calc(var(--u)*30);height:calc(var(--u)*30);vertical-align:middle;margin-right:calc(var(--u)*8)}
+.foot{font-size:calc(var(--u)*15);color:#CBB9A9;background:rgba(22,17,14,.7);padding:calc(var(--u)*4) calc(var(--u)*10);border-radius:calc(var(--u)*8);white-space:nowrap}
+.replay{pointer-events:auto;cursor:pointer;font:inherit;font-size:calc(var(--u)*22);font-weight:700;color:#fff;background:var(--copper);border:0;
+  border-radius:calc(var(--u)*30);padding:calc(var(--u)*10) calc(var(--u)*24)}
+.status{right:calc(var(--u)*12);bottom:calc(var(--u)*8);font-size:calc(var(--u)*13);color:#8E8177;opacity:1!important}
+
+/* ---- public web copy ---- */
+html.web .status,html.web #cal{display:none!important}
+html.web .mtitle{font-size:max(calc(var(--u)*40),17px)}
+html.web .mtitle small{font-size:max(calc(var(--u)*17),10px)}
+html.web .tag{font-size:max(calc(var(--u)*19),10px)}
+html.web .card{font-size:max(calc(var(--u)*27),11.5px)}
+html.web .caption{font-size:max(calc(var(--u)*40),16px)}
+html.web .prompt{width:max(calc(var(--u)*900),400px)}
+html.web .prompt h2,html.web .explain h2{font-size:max(calc(var(--u)*34),14.5px)}
+html.web .prompt p{font-size:max(calc(var(--u)*21),11px)}
+html.web .explain{width:max(calc(var(--u)*1120),min(560px,62vw))}
+html.web .explain .fb{font-size:max(calc(var(--u)*22),11px)}
+html.web .explain ul{font-size:max(calc(var(--u)*22),10.5px);line-height:1.3}
+html.web .explain .q{font-size:max(calc(var(--u)*17),9.5px)}
+html.web .choice{font-size:max(calc(var(--u)*36),16px)}
+html.web .choice small{font-size:max(calc(var(--u)*19),10px)}
+html.web .hint{font-size:max(calc(var(--u)*24),13px)}
+html.web .hint small{font-size:max(calc(var(--u)*16),10px)}
+html.web .wheel{width:max(calc(var(--u)*30),16px);height:max(calc(var(--u)*30),16px)}
+html.web .foot{font-size:max(calc(var(--u)*15),9px);white-space:normal;max-width:calc(100vw - var(--sl,0px) - 24px)}
+html.web .replay{font-size:max(calc(var(--u)*22),13px);left:auto!important;top:auto!important;right:12px;bottom:46px}
+html.web .foot{top:auto!important;bottom:6px}
+html.web .hint{max-width:calc(25vw - 12px);white-space:normal}
+#rot{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  padding:24px;text-align:center;background:#16110E;color:#F3E6D8;cursor:pointer}
+#rot b{font-size:22px;font-weight:800}
+#rot span{font-size:15px;color:#B9A99B;max-width:300px;line-height:1.45}
+#rot svg{width:96px;height:96px}
+#rot svg .ph{animation:turn 2.4s ease-in-out infinite;transform-origin:48px 48px}
+@keyframes turn{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){#rot svg .ph{animation:none;transform:rotate(-90deg)}}
+@media (orientation:portrait) and (max-width:900px){#rot{display:flex}}
+/* calibration panel */
+#cal{position:fixed;top:0;right:0;bottom:0;width:380px;background:#fbf7f2;color:#2a201a;font-size:13px;overflow:auto;display:none;
+  box-shadow:-6px 0 24px rgba(0,0,0,.5);padding:12px 14px 30px;z-index:10;user-select:text;cursor:auto}
+#cal.on{display:block}
+#cal h3{margin:4px 0 6px;font-size:16px;color:#5C3A2A}
+#cal h4{margin:14px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#B8733A}
+#cal label{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:6px;margin:3px 0}
+#cal label span{line-height:1.2}
+#cal input[type=number]{width:92px;font:inherit;padding:3px 4px}
+#cal select{font:inherit}
+#cal .row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#cal button{font:inherit;padding:5px 9px;border:1px solid #c9b8a8;background:#fff;border-radius:6px;cursor:pointer}
+#cal button.on{background:#5C3A2A;color:#fff;border-color:#5C3A2A}
+#cal .note{color:#6E6159;font-size:12px;line-height:1.35;margin:4px 0}
+#cal pre{white-space:pre-wrap;background:#efe7de;padding:6px;border-radius:6px;font-size:11.5px;margin:6px 0}
+.hw .proto-only{display:none}.proto .hw-only{display:none}
+</style>
+</head>
+<body class="proto">
+<div id="rot" role="dialog" aria-label="Turn your phone sideways">
+  <svg viewBox="0 0 96 96" aria-hidden="true"><g class="ph"><rect x="30" y="12" width="36" height="72" rx="7" fill="none" stroke="#E7A15E" stroke-width="4"/>
+    <circle cx="48" cy="75" r="3" fill="#E7A15E"/></g></svg>
+  <b>Turn your phone sideways</b>
+  <span>Poster 77 · E-101A heat handoff. A 30-second light demonstration of where the heat of the cracked gas goes.</span>
+</div>
+<div id="stage">
+  <div id="model"></div>
+  <div id="seam" title="The glass: in the prototype this strip stands in for the screen bezel"></div>
+  <div id="sheetbox">
+    <svg id="sheet" xmlns="http://www.w3.org/2000/svg" aria-label="The Rev5 flowsheet of Poster 77">
+      <defs>
+        <mask id="mk1" maskUnits="userSpaceOnUse" x="0" y="0" width="4000" height="4000"><g class="mk" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask>
+        <mask id="mk2" maskUnits="userSpaceOnUse" x="0" y="0" width="4000" height="4000"><g class="mk" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask>
+        <mask id="mk3" maskUnits="userSpaceOnUse" x="0" y="0" width="4000" height="4000"><g class="mk" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask>
+        <mask id="mk4" maskUnits="userSpaceOnUse" x="0" y="0" width="4000" height="4000"><g class="mk" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g></mask>
+      </defs>
+      <image id="imgOutline" class="outline" href="flowsheet_rev5.png" preserveAspectRatio="none"/>
+      <image id="imgColor" href="flowsheet_rev5.png" preserveAspectRatio="none"/>
+      <rect id="veil" fill="#F7F2EB"/>
+      <path id="trail" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+      <g id="r1" mask="url(#mk1)"></g>
+      <g id="r2" mask="url(#mk2)"></g>
+      <g id="r3" mask="url(#mk3)"></g>
+      <g id="r4" mask="url(#mk4)"></g>
+    </svg>
+  </div>
+  <svg id="fx" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="glow">
+        <stop offset="0" stop-color="#FFF6E2"/><stop offset=".18" stop-color="#FFD08A"/>
+        <stop offset=".42" stop-color="#FF8A2A" stop-opacity=".85"/><stop offset=".72" stop-color="#FF6A10" stop-opacity=".28"/>
+        <stop offset="1" stop-color="#FF5A00" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glowAmber">
+        <stop offset="0" stop-color="#FFF7DC"/><stop offset=".25" stop-color="#FFD56A"/>
+        <stop offset=".55" stop-color="#E0A100" stop-opacity=".55"/><stop offset="1" stop-color="#C98A00" stop-opacity="0"/>
+      </radialGradient>
+      <clipPath id="clipM"><rect id="clipMr"/></clipPath>
+      <clipPath id="clipS"><rect id="clipSr"/></clipPath>
+    </defs>
+    <g clip-path="url(#clipM)">
+      <path id="pipe" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+      <path id="pipeHi" fill="none" stroke-linecap="butt" stroke-linejoin="round"/>
+      <g id="leds"></g>
+      <circle id="glowM" fill="url(#glow)"/>
+    </g>
+    <g clip-path="url(#clipS)">
+      <circle id="glowS" fill="url(#glow)"/>
+      <circle id="glowW" fill="url(#glowAmber)"/>
+    </g>
+    <g id="leaders" fill="none" stroke-width="2"></g>
+    <g id="cross" stroke="#0f0" stroke-width="1" display="none"><line id="cx1"/><line id="cx2"/><text id="cxt" fill="#0f0" font-size="13"></text></g>
+    <g id="ruler" display="none"><rect id="rul" fill="#fff"/><text id="rult" fill="#fff" font-size="14"></text></g>
+  </svg>
+  <div id="ui">
+    <div class="mtitle proto-only" id="mtitle">E-101A<small>Schematic cutaway · not to scale</small></div>
+    <div class="tag" id="tIn" style="color:#FF9A5C">Gas in · 835 °C</div>
+    <div class="tag" id="tOut" style="color:#F0A060">350 °C</div>
+    <div class="tag" id="tg0" style="color:#FFA25E">350 °C</div>
+    <div class="tag" id="tg1" style="color:#F0B070">161 °C</div>
+    <div class="tag" id="tg2" style="color:#E7C79A">40 °C</div>
+    <div class="caption" id="cap">The gas cools down.<br>Where does its heat go?</div>
+    <div class="card" id="c1" style="border-color:#D9480F"><b style="color:#B23A0A">E-101A</b> · Raise steam · <b style="color:#B23A0A">93.1 MW</b></div>
+    <div class="card" id="c2" style="border-color:#1C6FC4"><b style="color:#155A9E">E-101B</b> · Preheat feedwater · <b style="color:#155A9E">28.9 MW</b></div>
+    <div class="card" id="c3" style="border-color:#C98A00"><b style="color:#7E5600">Final quench</b> · Heat the column reboilers · <b style="color:#7E5600">33.85 MW</b></div>
+    <div class="prompt" id="prompt"><h2>The warm water leaves at 45 °C.<br>Which reboiler should it heat first?</h2>
+      <p id="phint">Tap T-103 or T-101</p><div class="bar"><i id="pbar"></i></div></div>
+    <button class="choice" id="chT103" data-c="T103">T-103<small>C₂ splitter</small></button>
+    <button class="choice" id="chT101" data-c="T101">T-101<small>demethanizer</small></button>
+    <div class="badge" id="b1">1</div>
+    <div class="badge" id="b2">2</div>
+    <div class="explain" id="explain">
+      <h2>Designed order: T-101 first, then T-103</h2>
+      <p class="fb" id="fb"></p>
+      <ul>
+        <li><b>T-101</b> reboiler boils at 2.05 °C. It gets the warm water first: 45.0 → 41.4 °C, 6.45 MW.</li>
+        <li><b>T-103</b> reboilers boil at −7.6 °C, so 41.4 °C water still heats them: 41.4 → 26.4 °C, 27.40 MW.</li>
+        <li>In this order both keep about 41 K of temperature difference, above the 30 K and 25 K they were sized for.
+          With T-103 first, T-101 would get only 26.0 K.</li>
+      </ul>
+      <p class="q">Design estimates from the CHE 497 design report (Sec. 3.1.2 and Ch. 7). The order is the report's proposal:
+        it lists the actual reboiler order and piping as missing data.</p>
+    </div>
+    <div class="hint" id="hintIdle"><svg class="wheel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#E7A15E" stroke-width="3.5"/>
+      <circle cx="20" cy="20" r="4" fill="#E7A15E"/><path d="M20 5v30M5 20h30M9.4 9.4l21.2 21.2M30.6 9.4L9.4 30.6" stroke="#E7A15E" stroke-width="2.4"/></svg><span id="hintMain">Tap to start</span>
+      <small id="hintKeys">Follow the heat out of E-101A</small></div>
+    <div class="hint" id="hintEnd"><svg class="wheel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#E7A15E" stroke-width="3.5"/>
+      <circle cx="20" cy="20" r="4" fill="#E7A15E"/><path d="M20 5v30M5 20h30M9.4 9.4l21.2 21.2M30.6 9.4L9.4 30.6" stroke="#E7A15E" stroke-width="2.4"/></svg><span id="hintAgain">Tap to play again</span></div>
+    <button class="replay" id="replay">↻ Replay</button>
+    <div class="foot" id="foot">Design estimates from the CHE 497 design report · 93.1 MW over three operating E-101A trains · the light shows the route, not the flow speed</div>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+
+<div id="cal" aria-label="Calibration">
+  <h3>Venue calibration</h3>
+  <div class="note">C closes this panel. Changes apply at once and are saved in this browser. Save them to a file to move them to another computer.</div>
+  <div class="row"><button id="bMode"></button><button id="bTest">Test handoff (loop)</button><button id="bSlow">Slow motion ¼×</button></div>
+  <div class="row"><button id="bCross">Crosshair</button><button id="bRuler" class="hw-only">100 mm ruler</button><button id="bSerial">Connect LEDs</button></div>
+  <h4>Handoff position</h4>
+  <label class="hw-only"><span>Handoff height (fraction of screen height, 0 top – 1 bottom)</span><input type="number" step="0.002" data-k="entryY"></label>
+  <label><span>Sideways nudge at the edge (px)</span><input type="number" step="1" data-k="entryX"></label>
+  <label class="proto-only"><span>Glass seam width (px)</span><input type="number" step="1" data-k="bezel"></label>
+  <label class="hw-only"><span>Screen bezel between pipe end and picture (mm)</span><input type="number" step="0.5" data-k="bezelMm"></label>
+  <label><span>First view zoom (screen heights per 10 poster inches)</span><input type="number" step="0.005" data-k="zoomA"></label>
+  <h4>Speed, timing and brightness</h4>
+  <label class="proto-only"><span>Pulse speed (screen heights per second)</span><input type="number" step="0.01" data-k="speed"></label>
+  <label class="hw-only"><span>LED pulse speed (mm/s), sent to the LEDs</span><input type="number" step="1" data-k="ledSpeed"></label>
+  <label class="hw-only"><span>Screen pixels per mm (check with the ruler)</span><input type="number" step="0.01" data-k="pxPerMm"></label>
+  <label class="hw-only"><span>LED path, inlet to pipe end (mm; the LEDs report it)</span><input type="number" step="1" data-k="ledPathMm"></label>
+  <label><span>Handoff timing offset (ms; + = screen later)</span><input type="number" step="5" data-k="offsetMs"></label>
+  <label><span>Glow radius (px at 1080p)</span><input type="number" step="1" data-k="glowR"></label>
+  <label><span>Glow brightness on screen (0–1.5)</span><input type="number" step="0.05" data-k="glowGain"></label>
+  <label class="hw-only"><span>LED brightness (0–255)</span><input type="number" step="5" data-k="ledBright"></label>
+  <label class="hw-only"><span>LED idle glow (0–40)</span><input type="number" step="1" data-k="ledIdle"></label>
+  <label class="hw-only"><span>LED pulse width (mm)</span><input type="number" step="1" data-k="ledWidthMm"></label>
+  <h4>Visitor timing</h4>
+  <label><span>Hold after the handoff before the routes (s)</span><input type="number" step="0.1" data-k="landS"></label>
+  <label><span>Time to choose T-101 or T-103 (s)</span><input type="number" step="0.5" data-k="choiceS"></label>
+  <label><span>Gentle reset after the end (s)</span><input type="number" step="1" data-k="idleResetS"></label>
+  <pre id="calInfo"></pre>
+  <div class="row"><button id="bSave">Save settings file</button><button id="bLoad">Load settings file</button><button id="bDef">Defaults</button></div>
+  <input type="file" id="fLoad" accept=".json" hidden>
+  <h4>Keys</h4>
+  <div class="note">Space / click: start (stands in for the wheel) · ← → : choose T-103 / T-101 · R: replay now · Esc: back to the quiet start ·
+    H: hold / release (for explaining) · S: slow motion · T: test handoff loop · F: full screen · C: this panel</div>
+</div>
+
+<script src="data.js"></script>
+<script src="cutaway_pulse.js"></script>
+<script>
+"use strict";
+/* Poster 77 tabletop handoff prototype. One timeline, started by one trigger (wheel, click or Space).
+   Everything drawn at time e (ms after the trigger) is a function of e, the visitor's choice and the settings,
+   so the same code runs the prototype, the hardware version, replay and the frame-accurate recording. */
+const D = window.P77, $ = id => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+const DEF = {mode: "prototype", speed: 0.33, ledSpeed: 120, pxPerMm: 3.6, ledPathMm: 431, bezel: 16, bezelMm: 18, offsetMs: 0,
+  entryY: 0.80, entryX: 0, zoomA: 1.3, glowR: 22, glowGain: 1.0, ledBright: 150, ledIdle: 6, ledWidthMm: 16,
+  landS: 2.6, choiceS: 6, idleResetS: 30};
+let cfg = Object.assign({}, DEF);
+try { Object.assign(cfg, JSON.parse(localStorage.getItem("p77-handoff-web") || "{}")); } catch (_) {}
+const Q = new URLSearchParams(location.search);
+cfg.mode = "prototype";   // the public copy is always the side-by-side view
+const COARSE = matchMedia("(pointer: coarse)").matches;
+document.documentElement.classList.add("web");
+const CAPTURE = Q.has("capture");
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const fade = (e, a, d) => clamp((e - a) / d);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ---------- the model (prototype only) ---------- */
+let cut = null;
+try { cut = window.E101APulse.mount($("model"), {top: 0.15, bottom: 0.69}); } catch (err) { console.warn("3D model unavailable:", err.message); }
+
+/* ---------- sheet: images, trail, route layers ---------- */
+const [IX, IY, IW, IH] = D.img;
+for (const id of ["imgOutline", "imgColor"]) { const el = $(id); el.setAttribute("x", IX); el.setAttribute("y", IY); el.setAttribute("width", IW); el.setAttribute("height", IH); }
+Object.entries({x: IX, y: IY, width: IW, height: IH}).forEach(([k, v]) => $("veil").setAttribute(k, v));
+const dOf = pts => "M" + pts.map(p => p[0] + " " + p[1]).join("L");
+$("trail").setAttribute("d", dOf(D.trace));
+const traceEl = document.createElementNS(NS, "path"); traceEl.setAttribute("d", dOf(D.trace));
+const TRACE_LEN = traceEl.getTotalLength();
+function routeLayer(gid, mid, paths, color, solid) {
+  const g = $(gid), mk = document.querySelector(`#${mid} .mk`);
+  for (const pts of paths) {
+    const d = dOf(pts);
+    const c = document.createElementNS(NS, "path"); c.setAttribute("d", d); c.setAttribute("fill", "none"); c.setAttribute("stroke", "#fff");
+    c.setAttribute("stroke-linecap", "round"); c.setAttribute("stroke-linejoin", "round"); c.classList.add("casing"); g.appendChild(c);
+    const p = document.createElementNS(NS, "path"); p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", color);
+    p.setAttribute("stroke-linecap", solid ? "round" : "butt"); p.setAttribute("stroke-linejoin", "round"); p.classList.add(solid ? "solid" : "dash"); g.appendChild(p);
+    const m = document.createElementNS(NS, "path"); m.setAttribute("d", d); m.setAttribute("pathLength", "1"); m.setAttribute("stroke-dasharray", "1 1"); mk.appendChild(m);
+  }
+  return [...mk.children];
+}
+const RM = [
+  routeLayer("r1", "mk1", D.routes.steam, "#D9480F"),
+  routeLayer("r2", "mk2", D.routes.bfw, "#1C6FC4"),
+  routeLayer("r3", "mk3", D.routes.quench, "#C98A00"),
+  routeLayer("r4", "mk4", [D.routes.toT101, D.routes.t101ToT103, D.routes.toTower], "#C98A00")
+];
+// the order reveal runs its three parts one after another; their lengths set the glow's path
+const REV = [D.routes.toT101, D.routes.t101ToT103, D.routes.toTower].map(pts => { const el = document.createElementNS(NS, "path"); el.setAttribute("d", dOf(pts)); return {el, len: el.getTotalLength()}; });
+
+/* ---------- layout ---------- */
+let L = {};
+function layout() {
+  const W = innerWidth, H = innerHeight, u = H / 1080, proto = cfg.mode !== "hardware";
+  document.body.className = proto ? "proto" : "hw";
+  document.documentElement.style.setProperty("--u", u + "px");
+  const mW = proto ? Math.round(W * 0.25) : 0, seam = proto ? Math.round(cfg.bezel * u) : 0, sL = mW + seam, PW = W - sL, PH = H;
+  Object.assign($("model").style, {width: mW + "px", display: proto ? "block" : "none"});
+  Object.assign($("seam").style, {left: mW + "px", width: seam + "px", display: proto ? "block" : "none"});
+  Object.assign($("sheetbox").style, {left: sL + "px"});
+  const sv = $("sheet"); sv.setAttribute("width", PW); sv.setAttribute("height", PH);
+  const fx = $("fx"); fx.setAttribute("width", W); fx.setAttribute("height", H);
+  Object.entries({x: 0, y: 0, width: mW, height: H}).forEach(([k, v]) => $("clipMr").setAttribute(k, v));
+  Object.entries({x: sL, y: 0, width: PW, height: H}).forEach(([k, v]) => $("clipSr").setAttribute(k, v));
+  L = {W, H, u, proto, mW, seam, sL, PW, PH};
+
+  // the model's pulse path (inlet to gas outlet), then the outlet pipe with its LEDs, ending at the glass
+  if (proto && cut) {
+    cut.size();
+    const pts = [];
+    for (let i = 0; i <= 48; i++) pts.push(cut.project([0, 4.15 - 8.3 * i / 48, 0]));
+    const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    L.mPts = pts; L.mCum = cum; L.Lm = cum[cum.length - 1];
+    const [nx, ny] = pts[pts.length - 1], r = 0.04 * H, pipeY = Math.round(ny + 0.085 * H);
+    const pipe = [[nx, ny]];
+    pipe.push([nx, pipeY - r]);
+    for (let i = 1; i <= 12; i++) { const a = Math.PI / 2 * i / 12; pipe.push([nx + r - r * Math.cos(a), pipeY - r + r * Math.sin(a)]); }
+    pipe.push([mW, pipeY]);
+    const pc = [0]; for (let i = 1; i < pipe.length; i++) pc.push(pc[i - 1] + Math.hypot(pipe[i][0] - pipe[i - 1][0], pipe[i][1] - pipe[i - 1][1]));
+    L.pipe = pipe; L.pCum = pc; L.Lp = pc[pc.length - 1]; L.pipeY = pipeY;
+    const d = "M" + pipe.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L");
+    for (const [id, wd, col] of [["pipe", 0.03 * H, "rgba(214,200,188,.16)"], ["pipeHi", 0.012 * H, "rgba(255,240,226,.10)"]]) {
+      const el = $(id); el.setAttribute("d", d); el.setAttribute("stroke-width", wd); el.setAttribute("stroke", col);
+    }
+    const leds = $("leds"); leds.innerHTML = ""; L.leds = [];
+    for (let s = 0.010 * H; s < L.Lp - 2; s += 0.0105 * H) {
+      const [x, y] = along(pipe, pc, s), c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 0.0042 * H); leds.appendChild(c); L.leds.push({s, el: c});
+    }
+  } else { L.pipeY = Math.round(cfg.entryY * H); L.Lm = L.Lp = 0; $("pipe").removeAttribute("d"); $("pipeHi").removeAttribute("d"); $("leds").innerHTML = ""; L.leds = []; }
+
+  // cameras (poster centi-inches -> panel pixels): A = the handoff view, F = the whole sheet, B = the reboilers
+  const kA = cfg.zoomA * H / 1000, [ex, ey] = D.entry;
+  L.camA = {k: kA, cx: ex + (PW / 2 - cfg.entryX) / kA, cy: ey + (PH / 2 - L.pipeY) / kA};
+  const top = 100 * u, bot = 156 * u, kF = Math.min(PW * 0.975 / IW, (PH - top - bot) / IH);
+  L.camF = {k: kF, cx: IX + IW / 2, cy: IY + (PH / 2 - top) / kF};
+  const [bx, by, bw, bh] = [1745, 1435, 1050, 800], kB = Math.min(PW / bw, PH / bh);
+  L.camB = {k: kB, cx: bx + bw / 2, cy: by + bh / 2 - 10 / kB};
+  plan();
+}
+function along(pts, cum, s) {
+  if (s <= 0) return pts[0].slice();
+  for (let i = 1; i < pts.length; i++) if (cum[i] >= s) { const t = (s - cum[i - 1]) / (cum[i] - cum[i - 1] || 1); return [lerp(pts[i - 1][0], pts[i][0], t), lerp(pts[i - 1][1], pts[i][1], t)]; }
+  return pts[pts.length - 1].slice();
+}
+
+/* ---------- timeline (ms after the trigger) ---------- */
+let T = {};
+function plan() {
+  const proto = L.proto, H = L.H;
+  T.pulse = 450;
+  if (proto) { T.V = cfg.speed * H; T.enter = T.pulse + (L.Lm + L.Lp + L.seam) / T.V * 1000 + cfg.offsetMs; T.ledEnd = T.pulse + (L.Lm + L.Lp) / T.V * 1000; }
+  else { T.V = cfg.ledSpeed * cfg.pxPerMm; T.ledEnd = T.pulse + cfg.ledPathMm / cfg.ledSpeed * 1000; T.enter = T.ledEnd + cfg.bezelMm / cfg.ledSpeed * 1000 + cfg.offsetMs; }
+  T.traceEnd = T.enter + TRACE_LEN * L.camA.k / T.V * 1000;
+  T.land = T.traceEnd + 250;
+  T.out = T.traceEnd + cfg.landS * 1000; T.outEnd = T.out + 1200;
+  T.r = [T.outEnd + 100, T.outEnd + 2500, T.outEnd + 4900];
+  T.reb = T.r[2] + 2400 + 700; T.rebEnd = T.reb + 1000;
+  T.choice = T.rebEnd - 100; T.choiceEnd = T.choice + cfg.choiceS * 1000;
+  T.revDur = [900, 900, 700];
+  const worst = revealTimes(T.choiceEnd);
+  T.worst = worst.done;
+  updateInfo();
+}
+function revealTimes(tc) {
+  const rev = tc + 350, a = rev + T.revDur[0], b = a + T.revDur[1], c = b + T.revDur[2];
+  return {rev, a, b, c, explain: c + 250, done: c + 850};
+}
+
+/* ---------- state and clock ---------- */
+const S = {phase: "idle", t0: 0, choice: null, tChoice: null, hold: false, rate: 1, test: false, resetFrom: null};
+let vnow = 0, lastReal = performance.now();
+function trigger(src) {
+  if (S.phase === "run" && e() < (S.done || 1e9)) return;
+  S.phase = "run"; S.t0 = vnow; S.choice = null; S.tChoice = null; S.done = null; pend = [];
+  sendCfg(); serialAt(T.pulse, "PULSE");
+  status(`started (${src})`);
+}
+function restart() { S.phase = "idle"; trigger("replay"); }
+function toIdle() { S.phase = "idle"; serialSend("SLEEP"); }
+function e() { return vnow - S.t0; }
+function choose(c, src) {
+  if (S.phase !== "run" || S.choice) return;
+  const t = e();
+  if (t < T.choice - 200 || t > T.choiceEnd) return;
+  S.choice = c; S.tChoice = t; status(`chose ${c} (${src})`);
+}
+let pend = [];
+function serialAt(ms, cmd) { pend.push({at: S.t0 + ms, cmd}); }
+
+/* ---------- drawing ---------- */
+const UI = id => $(id);
+function show(id, o, x, y) { const el = UI(id); el.style.opacity = o; if (x !== undefined) { el.style.left = x + "px"; el.style.top = y + "px"; } el.style.visibility = o > 0.001 ? "visible" : "hidden"; }
+function camLerp(a, b, t) { t = ease(t); return {cx: lerp(a.cx, b.cx, t), cy: lerp(a.cy, b.cy, t), k: Math.exp(lerp(Math.log(a.k), Math.log(b.k), t))}; }
+function toScreen(cam, p) { return [L.sL + (p[0] - cam.cx) * cam.k + L.PW / 2, (p[1] - cam.cy) * cam.k + L.PH / 2]; }
+
+function frame() {
+  const now = performance.now();
+  if (!CAPTURE) { vnow += (now - lastReal) * (S.hold ? 0 : S.rate); }
+  lastReal = now;
+  while (pend.length && pend[0].at <= vnow) serialSend(pend.shift().cmd);
+  draw();
+  if (!CAPTURE) requestAnimationFrame(frame);
+}
+
+function draw() {
+  const H = L.H, u = L.u, proto = L.proto, run = S.phase === "run";
+  let t = run ? e() : -1;
+  const rt = run ? revealTimes(S.tChoice != null ? S.tChoice : T.choiceEnd) : null;
+  if (run && !S.choice && t > T.choiceEnd && !S.timedOut) { S.timedOut = true; }
+  if (run) { S.done = rt.done; }
+  // test loop: replay the handoff part only
+  if (run && S.test && t > T.out + 400) { S.t0 = vnow; t = 0; pend = []; sendCfg(); serialAt(T.pulse, "PULSE"); }
+  // gentle reset for the next visitor
+  let R = 0;
+  if (run && t > rt.done + cfg.idleResetS * 1000) {
+    R = clamp((t - rt.done - cfg.idleResetS * 1000) / 2500);
+    if (R >= 1) { toIdle(); t = -1; R = 0; }
+  }
+  const live = S.phase === "run" ? 1 - R : 0, K = x => x * live;
+
+  // camera
+  let cam = L.camA;
+  if (t >= 0) {
+    if (t >= T.rebEnd) cam = L.camB;
+    else if (t >= T.reb) cam = camLerp(L.camF, L.camB, (t - T.reb) / (T.rebEnd - T.reb));
+    else if (t >= T.outEnd) cam = L.camF;
+    else if (t >= T.out) cam = camLerp(L.camA, L.camF, (t - T.out) / (T.outEnd - T.out));
+    if (R > 0) cam = camLerp(cam, L.camA, R);
+  }
+  const sv = $("sheet");
+  sv.setAttribute("viewBox", `${cam.cx - L.PW / 2 / cam.k} ${cam.cy - L.PH / 2 / cam.k} ${L.PW / cam.k} ${L.PH / cam.k}`);
+  const px = v => v * u / cam.k;   // screen px (at 1080p) -> poster units
+
+  // the drawing: a quiet outline until the pulse has landed, then the real colours under a light veil
+  const lit = t < 0 ? 0 : K(ease(fade(t, T.land, 1400)));
+  $("imgOutline").style.opacity = (0.36 * (1 - lit)).toFixed(3);
+  $("imgColor").style.opacity = lit.toFixed(3);
+  $("veil").style.opacity = (t < 0 ? 0 : K(0.5 * ease(fade(t, T.out, 1000)) + 0.14 * fade(t, T.reb, 800))).toFixed(3);
+
+  // pulse distance in screen px since it entered the sheet
+  const sheetQ = t < 0 ? -1e9 : (t - T.enter) / 1000 * T.V;
+  const sTrace = clamp(sheetQ / cam.k / TRACE_LEN) * TRACE_LEN;     // poster units along the trace (camera is A here)
+  const trail = $("trail");
+  trail.setAttribute("stroke-width", px(7)); trail.setAttribute("stroke", "#FF8A3A");
+  trail.setAttribute("stroke-dasharray", "1 1"); trail.setAttribute("stroke-dashoffset", (1 - sTrace / TRACE_LEN).toFixed(4));
+  trail.style.opacity = t < 0 ? 0 : K(0.9 * (1 - ease(fade(t, T.land + 300, 1600))));
+
+  // glow on the sheet: emerges from the left edge, follows the gas line, fades at the top of T-104
+  const gR = cfg.glowR * u, gS = $("glowS");
+  let gI = 0, gx = 0, gy = 0;
+  if (t >= 0 && sheetQ > -3 * gR && t < T.traceEnd + 700) {
+    if (sheetQ < 0) { gx = L.sL + cfg.entryX + sheetQ; gy = L.pipeY; }
+    else { const p = traceEl.getPointAtLength(sTrace); [gx, gy] = toScreen(L.camA, [p.x, p.y]); }
+    gI = cfg.glowGain * (1 - fade(t, T.traceEnd, 600));
+  }
+  gS.setAttribute("cx", gx); gS.setAttribute("cy", gy); gS.setAttribute("r", gR * 2.2); gS.style.opacity = clamp(gI, 0, 1.5);
+
+  // model and pipe (prototype)
+  if (proto && cut) {
+    const dM = t < 0 ? -1 : (t - T.pulse) / 1000 * T.V;
+    let py = 4.6, pi = 0;
+    if (dM >= 0) {
+      const dd = Math.min(dM, L.Lm);
+      let i = 1; while (i < L.mCum.length - 1 && L.mCum[i] < dd) i++;
+      const f = (dd - L.mCum[i - 1]) / (L.mCum[i] - L.mCum[i - 1] || 1);
+      py = 4.15 - 8.3 * (i - 1 + f) / 48;
+      pi = clamp(dM / (0.03 * H)) * (dM > L.Lm ? Math.exp(-Math.pow((dM - L.Lm) / (0.05 * H), 2)) : 1);
+    }
+    const wake = t < 0 ? 0 : ease(fade(t, 0, 650));
+    cut.render({lit: K(wake), py, pi: K(pi), warm: K(dM > 0 ? 1 : 0), bub: K(ease(fade(t, T.r[0], 1500))), t: vnow / 1000, color: [1.0, 0.47, 0.12], width: 0.36});
+    // pipe LEDs and the pipe-side glow
+    const dP = dM - L.Lm;
+    for (const ld of L.leds) {
+      const a = t < 0 ? 0 : K(Math.exp(-Math.pow((dP - ld.s) / (gR * 0.9), 2)));
+      ld.el.setAttribute("fill", a > 0.02 ? `rgb(${Math.round(lerp(70, 255, a))},${Math.round(lerp(50, 214, a))},${Math.round(lerp(38, 160, a))})` : (wake > 0 && live ? "#4a3526" : "#2b211b"));
+    }
+    const gm = $("glowM"), [mx, my] = along(L.pipe, L.pCum, dP < 0 ? 0 : dP);
+    gm.setAttribute("cx", dP > L.Lp ? L.mW + (dP - L.Lp) : mx); gm.setAttribute("cy", dP > L.Lp ? L.pipeY : my); gm.setAttribute("r", gR * 2.2);
+    gm.style.opacity = t < 0 || dP < -gR ? 0 : K(cfg.glowGain * clamp((dP + gR) / gR));
+    show("mtitle", 1);
+    const pin = cut.project([0, 4.75, 0]); show("tIn", K(wake) * (1 - fade(t, T.out, 800)), pin[0] + 120 * u, pin[1]);
+    show("tOut", t < 0 ? 0 : K(fade(dM, L.Lm, 0.05 * H)) * (1 - fade(t, T.out, 800)), L.pipe[0][0] + 74 * u, L.pipe[0][1] + 34 * u);
+  }
+
+  // temperature tags along the trace
+  D.tempTags.forEach((g, i) => { const [x, y] = toScreen(cam, g.at); show("tg" + i, t < 0 ? 0 : K(fade(sTrace / TRACE_LEN, g.s - 0.02, 0.06)) * (1 - fade(t, T.out, 600)), x, y); });
+
+  // landing caption
+  show("cap", t < 0 ? 0 : K(fade(t, T.land + 350, 500) * (1 - fade(t, T.outEnd - 200, 500))), L.sL + L.PW / 2, 24 * u);
+
+  // the three routes, one at a time
+  const routeO = t < 0 ? 0 : K(1 - 0.72 * fade(t, T.reb, 800));
+  ["r1", "r2"].forEach(id => $(id).style.opacity = routeO);
+  $("r3").style.opacity = t < 0 ? 0 : K(1);
+  $("r4").style.opacity = t < 0 ? 0 : K(1);
+  for (const id of ["r1", "r2", "r3", "r4"]) {
+    const g = $(id);
+    g.querySelectorAll(".casing").forEach(p => p.setAttribute("stroke-width", px(12)));
+    g.querySelectorAll(".dash").forEach(p => { p.setAttribute("stroke-width", px(6.5)); p.setAttribute("stroke-dasharray", `${px(15)} ${px(8)}`); });
+  }
+  document.querySelectorAll(".mk").forEach(g => g.setAttribute("stroke-width", px(46)));
+  RM.slice(0, 3).forEach((ms, i) => { const p = t < 0 ? 0 : ease(fade(t, T.r[i], 1100)); ms.forEach(m => m.setAttribute("stroke-dashoffset", (1 - p).toFixed(4))); });
+
+  // route labels (whole-sheet view) with leader lines
+  const leaders = $("leaders"); leaders.innerHTML = "";
+  const cards = [["c1", D.anchors.e101a, "#D9480F"], ["c2", D.anchors.e101b, "#1C6FC4"], ["c3", D.anchors.e101c, "#C98A00"]];
+  const [, imgBot] = toScreen(L.camF, [0, IY + IH]);
+  const cardPos = [[L.sL + 26 * u, 22 * u], [null, 22 * u], [null, Math.min(imgBot + 22 * u, H - $("foot").offsetHeight - $("c3").offsetHeight - 14)]];
+  cards.forEach(([id, anc, col], i) => {
+    const el = $(id), o = t < 0 ? 0 : K(fade(t, T.r[i] + 350, 450) * (1 - fade(t, T.reb, 600)));
+    let [x, y] = cardPos[i];
+    if (i === 1) x = $("c1").offsetLeft + $("c1").offsetWidth + 22 * u;
+    if (i === 2) { const [ax] = toScreen(L.camF, anc); x = clamp(ax - 150 * u, L.sL + 20 * u, L.W - el.offsetWidth - 20 * u); }
+    show(id, o, x, y);
+    if (o > 0.01) {
+      const [ax, ay] = toScreen(cam, anc), bx = clamp(ax, x + 30 * u, x + el.offsetWidth - 30 * u), by = i === 2 ? y : y + el.offsetHeight;
+      const ln = document.createElementNS(NS, "path");
+      ln.setAttribute("d", `M${bx} ${by}L${ax} ${ay + (i === 2 ? 14 * u : -14 * u)}`); ln.setAttribute("stroke", col); ln.setAttribute("stroke-dasharray", `${5 * u} ${4 * u}`);
+      ln.setAttribute("stroke-width", 2.4 * u); ln.style.opacity = o; leaders.appendChild(ln);
+      const dot = document.createElementNS(NS, "circle"); dot.setAttribute("cx", ax); dot.setAttribute("cy", ay); dot.setAttribute("r", 7 * u);
+      dot.setAttribute("fill", "none"); dot.setAttribute("stroke", col); dot.setAttribute("stroke-width", 3 * u); dot.style.opacity = o; leaders.appendChild(dot);
+    }
+  });
+
+  // the choice: T-103 (left on the sheet) or T-101 (right)
+  const inChoice = run && t >= T.choice - 200 && !S.choice && t <= T.choiceEnd;
+  const pO = t < 0 ? 0 : K(fade(t, T.choice - 300, 400) * (1 - fade(t, rt.rev, 400)));
+  show("prompt", pO, L.sL + L.PW / 2, 22 * u);
+  $("pbar").style.width = (100 * (1 - clamp((t - T.choice) / (T.choiceEnd - T.choice)))).toFixed(1) + "%";
+  const [t3x, t3y] = toScreen(cam, D.anchors.t103reb), [t1x, t1y] = toScreen(cam, D.anchors.t101reb);
+  const cO = t < 0 ? 0 : K(fade(t, T.choice - 300, 400) * (1 - fade(t, rt.rev + 300, 500)));
+  show("chT103", cO, t3x, t3y - 70 * u); show("chT101", cO, t1x, t1y - 70 * u);
+  $("chT103").classList.toggle("picked", S.choice === "T103"); $("chT101").classList.toggle("picked", S.choice === "T101");
+  ["chT103", "chT101"].forEach(id => $(id).style.pointerEvents = inChoice ? "auto" : "none");
+
+  // the designed order: 45 °C to T-101, 41 °C on to T-103, 26 °C back to the cooling tower
+  const parts = [[rt ? rt.rev : 0, rt ? rt.a : 0], [rt ? rt.a : 0, rt ? rt.b : 0], [rt ? rt.b : 0, rt ? rt.c : 0]];
+  let wI = 0, wx = 0, wy = 0;
+  RM[3].forEach((m, i) => {
+    const p = t < 0 ? 0 : clamp((t - parts[i][0]) / (parts[i][1] - parts[i][0]));
+    m.setAttribute("stroke-dashoffset", (1 - p).toFixed(4));
+    if (p > 0 && p < 1) { const q = REV[i].el.getPointAtLength(p * REV[i].len); [wx, wy] = toScreen(cam, [q.x, q.y]); wI = 1; }
+  });
+  const gw = $("glowW"); gw.setAttribute("cx", wx); gw.setAttribute("cy", wy); gw.setAttribute("r", gR * 2); gw.style.opacity = K(wI * cfg.glowGain);
+  show("b1", t < 0 ? 0 : K(fade(t, parts[0][1] - 100, 300)), t1x + 56 * u, t1y - 40 * u);
+  show("b2", t < 0 ? 0 : K(fade(t, parts[1][1] - 100, 300)), t3x + 56 * u, t3y - 40 * u);
+  const fbT = {T101: "You picked T-101, the same as the design.",
+    T103: "You picked T-103. It takes the bigger load, 27.40 MW, but going first it would leave T-101 short of temperature difference."};
+  $("fb").textContent = S.choice ? fbT[S.choice] : "No pick this time. Here is the designed order.";
+  show("explain", t < 0 ? 0 : K(fade(t, rt.explain, 500)), L.sL + L.PW / 2, 22 * u);
+
+  // hints, replay, footer
+  const ended = run && t > rt.done;
+  show("hintIdle", S.phase === "idle" ? 0.55 + 0.45 * Math.sin(vnow / 650) ** 2 : (run ? 1 - fade(t, 0, 300) : 0),
+    proto ? L.mW / 2 : L.sL + 30 * u, H - 120 * u);
+  $("hintIdle").style.transform = proto ? "translateX(-50%)" : "none";
+  
+  show("hintEnd", ended ? K(fade(t, rt.done, 600)) : 0, proto ? L.mW / 2 : L.sL + 30 * u, H - 120 * u);
+  $("hintEnd").style.transform = proto ? "translateX(-50%)" : "none";
+  show("replay", ended ? K(fade(t, rt.done, 600)) : 0, L.W - 190 * u, H - 80 * u);
+  $("replay").style.pointerEvents = ended ? "auto" : "none";
+  show("foot", t < 0 ? 0 : K(fade(t, T.outEnd - 300, 600)), L.sL + 26 * u, H - 34 * u);
+  $("phint").textContent = COARSE ? "Tap T-103 or T-101" : "Click T-103 or T-101, or press ← / →";
+
+  // calibration aids
+  const cr = $("cross");
+  if (calAid.cross) {
+    cr.setAttribute("display", "inline"); const x = L.sL + cfg.entryX, y = L.pipeY;
+    Object.entries({x1: 0, y1: y, x2: L.W, y2: y}).forEach(([k, v]) => $("cx1").setAttribute(k, v));
+    Object.entries({x1: x, y1: 0, x2: x, y2: L.H}).forEach(([k, v]) => $("cx2").setAttribute(k, v));
+    $("cxt").setAttribute("x", x + 8); $("cxt").setAttribute("y", y - 8); $("cxt").textContent = `handoff point ${Math.round(x)}, ${y} px`;
+  } else cr.setAttribute("display", "none");
+  const ru = $("ruler");
+  if (calAid.ruler) {
+    ru.setAttribute("display", "inline"); const w = 100 * cfg.pxPerMm, x = L.W / 2 - w / 2, y = L.H / 2;
+    Object.entries({x, y, width: w, height: 10}).forEach(([k, v]) => $("rul").setAttribute(k, v));
+    $("rult").setAttribute("x", x); $("rult").setAttribute("y", y - 8); $("rult").textContent = "This bar should measure 100 mm on the screen";
+  } else ru.setAttribute("display", "none");
+}
+
+/* ---------- input ---------- */
+function act(kind, src) {
+  const t = S.phase === "run" ? e() : -1;
+  const inChoice = S.phase === "run" && !S.choice && t >= T.choice - 200 && t <= T.choiceEnd;
+  if (kind === "left" || kind === "right") {
+    if (inChoice) return choose(kind === "left" ? "T103" : "T101", src);
+    if (S.phase === "idle" || (S.done && t > S.done)) return trigger(src);
+    return;
+  }
+  if (kind === "go") { if (S.phase === "idle" || (S.done && t > S.done)) trigger(src); }
+}
+addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT") return;
+  const k = ev.key;
+  if (k === " " || k === "Enter") { ev.preventDefault(); act("go", "key"); }
+  else if (k === "ArrowLeft") act("left", "key");
+  else if (k === "ArrowRight") act("right", "key");
+  else if (k === "r" || k === "R") restart();
+  else if (k === "Escape") toIdle();
+  else if (k === "h" || k === "H") { S.hold = !S.hold; status(S.hold ? "held" : "running"); }
+  else if (k === "s" || k === "S") setSlow(S.rate === 1);
+  else if (k === "t" || k === "T") setTest(!S.test);
+  else if (k === "f" || k === "F") { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); }
+  
+});
+$("stage").addEventListener("pointerdown", ev => {
+  const b = ev.target.closest("button");
+  if (b && b.dataset.c) { choose(b.dataset.c, "tap"); return; }
+  if (b && b.id === "replay") { restart(); return; }
+  act("go", "click");
+});
+function setSlow(on) { S.rate = on ? 0.25 : 1; $("bSlow").classList.toggle("on", on); status(on ? "slow motion ¼×" : "normal speed"); }
+function setTest(on) { S.test = on; $("bTest").classList.toggle("on", on); if (on) restart(); else toIdle(); }
+let stTimer = 0;
+function status(m) { $("status").textContent = m; clearTimeout(stTimer); stTimer = setTimeout(() => $("status").textContent = serialState(), 2500); }
+
+/* ---------- calibration panel ---------- */
+const calAid = {cross: false, ruler: false};
+function save() { localStorage.setItem("p77-handoff-web", JSON.stringify(cfg)); }
+function fill() { document.querySelectorAll("#cal input[data-k]").forEach(i => i.value = cfg[i.dataset.k]); $("bMode").textContent = cfg.mode === "hardware" ? "Mode: hardware (switch to prototype)" : "Mode: prototype (switch to hardware)"; }
+document.querySelectorAll("#cal input[data-k]").forEach(i => i.addEventListener("input", () => {
+  const v = parseFloat(i.value); if (!isFinite(v)) return; cfg[i.dataset.k] = v; save(); layout();
+}));
+$("bMode").onclick = () => { cfg.mode = cfg.mode === "hardware" ? "prototype" : "hardware"; save(); fill(); layout(); };
+$("bTest").onclick = () => setTest(!S.test);
+$("bSlow").onclick = () => setSlow(S.rate === 1);
+$("bCross").onclick = () => { calAid.cross = !calAid.cross; $("bCross").classList.toggle("on", calAid.cross); };
+$("bRuler").onclick = () => { calAid.ruler = !calAid.ruler; $("bRuler").classList.toggle("on", calAid.ruler); };
+$("bDef").onclick = () => { cfg = Object.assign({}, DEF, {mode: cfg.mode}); save(); fill(); layout(); };
+$("bSave").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(cfg, null, 1)], {type: "application/json"})); a.download = "poster77_handoff_venue_settings.json"; a.click(); };
+$("bLoad").onclick = () => $("fLoad").click();
+$("fLoad").onchange = async ev => { const f = ev.target.files[0]; if (!f) return; try { Object.assign(cfg, JSON.parse(await f.text())); save(); fill(); layout(); } catch (_) { alert("That file is not a settings file."); } };
+function updateInfo() {
+  const s = v => (v / 1000).toFixed(2) + " s";
+  $("calInfo").textContent =
+    `Pulse leaves the model/LEDs at  ${s(T.ledEnd)}\nPulse enters the screen at      ${s(T.enter)}\nTrace ends at                  ${s(T.traceEnd)}\n` +
+    `Routes start at                ${s(T.r[0])}\nChoice opens at                ${s(T.choice)}\nLongest run (no pick) ends at  ${s(T.worst)}\n` +
+    (T.worst > 30000 ? "WARNING: over 30 s. Shorten the hold or the choice time, or speed up the pulse.\n" : "") +
+    `Screen pulse speed             ${Math.round(T.V)} px/s` + (L.proto ? "" : `  (${cfg.ledSpeed} mm/s)`) + (lastOut ? `\nLEDs reported the pipe end at   ${lastOut}` : "");
+}
+
+/* ---------- LEDs and wheel over USB (Web Serial; Chrome or Edge) ---------- */
+let port = null, writer = null, lastOut = "", hostPing = 0;
+function serialState() { return port ? "LEDs connected" : ("serial" in navigator ? "LEDs not connected (C → Connect LEDs)" : "on-screen trigger only (this browser has no Web Serial)"); }
+async function openPort(p) {
+  try {
+    await p.open({baudRate: 115200}); port = p; writer = p.writable.getWriter(); status("LEDs connected"); $("bSerial").classList.add("on");
+    serialSend("?"); serialSend("SLEEP");
+    clearInterval(hostPing); hostPing = setInterval(() => serialSend("PING"), 2000);
+    const dec = new TextDecoderStream(); p.readable.pipeTo(dec.writable).catch(() => {}); const rd = dec.readable.getReader(); let buf = "";
+    for (;;) { const {value, done} = await rd.read(); if (done) break; buf += value; let i; while ((i = buf.indexOf("\n")) >= 0) { onLine(buf.slice(0, i).trim()); buf = buf.slice(i + 1); } }
+  } catch (err) { status("serial: " + err.message); }
+  port = null; writer = null; $("bSerial").classList.remove("on"); clearInterval(hostPing);
+}
+// slow motion slows the LEDs by the same factor, so the handoff stays aligned while you judge it
+function sendCfg() { serialSend(`CFG ${Math.max(1, Math.round(cfg.ledSpeed * S.rate))} ${cfg.ledBright} ${cfg.ledIdle} ${cfg.ledWidthMm}`); }
+function serialSend(s) { if (writer) writer.write(new TextEncoder().encode(s + "\n")).catch(() => {}); }
+function onLine(l) {
+  if (!l) return;
+  if (l.startsWith("TURN")) act(l.includes("-") ? "left" : "right", "wheel");
+  else if (l === "BTN") { if (S.phase === "idle" || (S.done && e() > S.done)) trigger("wheel button"); }
+  else if (l.startsWith("HELLO")) { const m = l.match(/PATH (\d+)/); if (m) { cfg.ledPathMm = +m[1]; save(); fill(); layout(); } status(l); }
+  else if (l.startsWith("OUT")) { const ms = +l.split(" ")[1]; lastOut = `${ms} ms after PULSE (screen expects ${Math.round(cfg.ledPathMm / Math.max(1, Math.round(cfg.ledSpeed * S.rate)) * 1000)} ms)`; updateInfo(); }
+}
+$("bSerial").onclick = async () => {
+  if (!("serial" in navigator)) { alert("This browser cannot talk to the LEDs. Use Chrome or Edge."); return; }
+  try { openPort(await navigator.serial.requestPort()); } catch (_) {}
+};
+/* no LED link in the public copy */
+
+/* ---------- start ---------- */
+if (!COARSE) { $("hintMain").textContent = "Click or press Space to start"; $("hintAgain").textContent = "Click or press Space to play again"; }
+// phones: on the first tap, go full screen and hold landscape where the browser allows it (Android); iPhones simply keep the page as it is
+function goBig() {
+  const d = document.documentElement;
+  if (!COARSE || document.fullscreenElement || !d.requestFullscreen) return;
+  d.requestFullscreen({navigationUI: "hide"}).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {});
+}
+addEventListener("pointerup", goBig);
+fill(); layout(); addEventListener("resize", () => { layout(); document.documentElement.style.setProperty("--sl", L.sL + "px"); });
+document.documentElement.style.setProperty("--sl", L.sL + "px");
+$("status").textContent = serialState();
+window.__demo = {
+  seek(ms) { vnow = S.t0 + ms; draw(); }, trigger() { trigger("capture"); }, choose(c) { choose(c, "capture"); },
+  get T() { return T; }, get L() { return L; }, cfg, idle() { toIdle(); draw(); },
+  setTime(v) { vnow = v; draw(); }, line(l) { onLine(l); }, get S() { return S; }
+};
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
