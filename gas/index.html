@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5C3A2A">
+<meta name="referrer" content="no-referrer">
+<title>Follow the gas · Explore the Ethylene Plant · Poster 77</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%235C3A2A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3E77%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+.map{position:relative;width:100%;aspect-ratio:1.06;max-height:46vh;max-height:46svh;background:#fff;border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;margin:6px 0 10px;cursor:pointer;touch-action:manipulation}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map .hint{position:absolute;right:8px;bottom:8px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(92,58,42,.86);border-radius:999px;padding:4px 10px;pointer-events:none}
+.dots{display:flex;gap:6px;align-items:center;margin:2px 0 4px}
+.dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--copper)} .dots i.rc{background:#E8D6C6} .dots i.rc.on{background:var(--brown)}
+.step{display:flex;gap:12px;align-items:flex-start;min-height:96px}
+.step .num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--copper);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;margin-top:3px}
+.step .num.rc{background:var(--brown)}
+.step h2{margin:0 0 4px}
+.step p{margin:0;font-size:16.5px}
+.fb{border-left:4px solid var(--copper);background:#fff;padding:10px 12px;border-radius:0 12px 12px 0;margin:8px 0 0;font-weight:600}
+</style>
+</head>
+<body>
+<div class="bar"><a class="home" href="../"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10L10 3l8 7M5 8.5V17h4v-5h2v5h4V8.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+  <span class="tt">Follow the gas</span><span class="no">77</span></div>
+<main>
+  <div class="map" id="map" role="img" aria-label="The plant flowsheet from Poster 77, with the route of the gas highlighted">
+    <svg id="sv" preserveAspectRatio="xMidYMid meet">
+      <image id="img" preserveAspectRatio="none"/>
+      <rect id="veil" fill="#FAF7F2" opacity=".42"/>
+      <g id="done"></g><g id="cur"></g>
+      <circle id="glow" r="1" fill="#E8650F" opacity="0"/><circle id="dot" r="1" fill="#FFF3E6" opacity="0"/>
+    </svg>
+    <span class="hint" id="hint">Tap the map</span>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="step" aria-live="polite">
+    <div class="num" id="num">▶</div>
+    <div><h2 id="tt">Follow the gas</h2><p id="tx">Trace ethane through our plant, from the furnace to the ethylene outlet.</p></div>
+  </div>
+  <div id="guess" class="stack" hidden role="group" aria-label="Your guess">
+    <button class="btn" data-g="out">Out of the plant</button>
+    <button class="btn" data-g="back">Back to the furnace</button>
+  </div>
+  <div id="fb" class="fb" hidden></div>
+  <div class="row" id="nav"><button class="btn" id="back">← Back</button><button class="btn primary" id="next">Start</button></div>
+  <p class="note" style="margin-top:12px">Our plant flowsheet from Poster 77. Design estimates from the CHE&nbsp;497 design report.</p>
+</main>
+<script>
+/* route geometry: the gas journey published on Follow the Heat, in poster centi-inches on the Rev5 flowsheet */
+const D = {"img":[760,990,2050,1215],"mol":[{"n":1,"paths":[[[905.9,1408.1],[905.9,1497.4]],[[905.9,1611.4],[905.9,1534.4]]],"view":[717,1338,378,343]},{"n":2,"paths":[[[927.5,1515.9],[1067.6,1515.9],[1144.6,1495.9],[1067.6,1475.9],[1144.6,1455.8],[1067.6,1435.8],[1126.1,1415.8],[1190.8,1415.8]]],"view":[848,1316,423,300]},{"n":3,"paths":[[[1190.8,1415.8],[1444.9,1415.8],[1444.9,1531.3],[1477.2,1531.3]],[[1498.8,1531.3],[1498.8,1303.4],[1598.9,1303.4],[1598.9,1385.0],[1628.2,1385.0]]],"view":[1111,1231,597,373]},{"n":4,"paths":[[[1652.8,1361.9],[1652.8,1324.9],[1706.7,1324.9],[1706.7,1415.8],[2150.2,1415.8]]],"view":[1573,1165,657,411]},{"n":5,"paths":[[[2150.2,1415.8],[2738.5,1415.8],[2738.5,1731.5],[2684.6,1731.5]],[[2661.5,1870.1],[2661.5,1924.0],[2619.9,1924.0]],[[2579.9,1924.0],[2415.1,1924.0],[2415.1,1731.5],[2368.9,1731.5]],[[2345.8,1592.9],[2345.8,1546.7],[2253.4,1546.7]],[[2222.6,1562.1],[2222.6,1731.5],[2053.2,1731.5]]],"view":[1973,1346,845,648]},{"n":6,"paths":[[[2030.1,1592.9],[2030.1,1546.7],[1988.5,1546.7]],[[1906.9,1562.1],[1906.9,1631.4],[1806.8,1631.4]]],"view":[1727,1439,383,300]},{"n":7,"paths":[[[2030.1,1870.1],[2030.1,1924.0],[1899.2,1924.0],[1899.2,2039.5],[782.7,2039.5],[782.7,1515.9],[884.3,1515.9]]],"view":[703,1338,1407,880]}]};
+const STEPS = [
+  {t: "Mix", x: "Fresh ethane meets recycled ethane and steam in mixer M‑101."},
+  {t: "Crack", x: "Furnace R‑101 heats it to 835 °C. About 77 % of the ethane breaks apart (77.4 % conversion)."},
+  {t: "Cool", x: "E‑101A, E‑101B and the quench tower T‑104 cool it from 835 to 40 °C."},
+  {t: "Compress and clean", x: "C‑101 squeezes it to 30 bar. R‑102 and D‑101 clean and dry it."},
+  {t: "Separate", x: "Three cold columns split the gases: T‑101, T‑102 and T‑103."},
+  {t: "Ethylene out", x: "Ethylene leaves the top of T‑103 at 99.11 mol%, about 499,640 t a year (design estimate)."},
+];
+const RECYCLE = {t: "Back to the furnace", x: "Unused ethane leaves the bottom of T‑103, passes V‑103 and E‑109, and returns to mixer M‑101 for another pass."};
+const NS = "http://www.w3.org/2000/svg", $ = id => document.getElementById(id);
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const sv = $("sv"), FULL = D.img.slice();
+const [ix, iy, iw, ih] = D.img;
+Object.entries({x: ix, y: iy, width: iw, height: ih}).forEach(([k, v]) => { $("img").setAttribute(k, v); $("veil").setAttribute(k, v); });
+$("img").setAttribute("href", "../assets/flowsheet.png");
+
+/* step dots: 6 gas steps and the recycle */
+for (let i = 0; i < 7; i++) { const d = document.createElement("i"); if (i === 6) d.className = "rc"; $("dots").appendChild(d); }
+
+let vb = FULL.slice(), cam = null, draw = null, idx = -1, mode = "start";   // mode: start | step | ask | recycle
+const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const k = () => vb[2] / Math.max(1, sv.clientWidth);              // user units per screen px (meet: width or height bound)
+function unit() { const w = sv.clientWidth, h = sv.clientHeight; return Math.max(vb[2] / Math.max(1, w), vb[3] / Math.max(1, h)); }
+function setVB(v) { vb = v; sv.setAttribute("viewBox", v.map(n => n.toFixed(1)).join(" ")); restyle(); }
+function fit(v) {  /* pad a view so it keeps some context on a narrow map */
+  const [x, y, w, h] = v, a = sv.clientWidth / Math.max(1, sv.clientHeight), pad = 1.08;
+  let W = w * pad, H = h * pad; if (W / H < a) W = H * a; else H = W / a;
+  return [x + w / 2 - W / 2, y + h / 2 - H / 2, W, H];
+}
+function restyle() {
+  const u = unit();
+  sv.querySelectorAll(".halo").forEach(p => p.setAttribute("stroke-width", 11 * u));
+  sv.querySelectorAll(".ln").forEach(p => p.setAttribute("stroke-width", 5 * u));
+  sv.querySelectorAll(".ln.rc").forEach(p => p.setAttribute("stroke-dasharray", p.dataset.full ? `${10 * u} ${6 * u}` : p.getAttribute("stroke-dasharray")));
+  $("dot").setAttribute("r", 5 * u); $("glow").setAttribute("r", 13 * u);
+}
+function mkPaths(paths, rc) {
+  return paths.map(pts => {
+    const d = "M" + pts.map(p => p.join(" ")).join("L");
+    const g = document.createElementNS(NS, "g");
+    g.innerHTML = `<path class="halo" d="${d}" fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round"/>
+      <path class="ln${rc ? " rc" : ""}" d="${d}" fill="none" stroke="${rc ? "#5C3A2A" : "#B8733A"}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    return g;
+  });
+}
+/* animate one step: camera move, then the route drawn with a glowing dot at its head */
+function play(m, rc, done) {
+  const gs = mkPaths(m.paths, rc); $("cur").innerHTML = ""; gs.forEach(g => $("cur").appendChild(g)); restyle();
+  const segs = gs.map(g => { const p = g.querySelectorAll("path"); return {p, L: p[1].getTotalLength()}; });
+  const total = segs.reduce((s, q) => s + q.L, 0);
+  const from = vb.slice(), to = fit(m.view), t0 = performance.now(), camT = RM.matches ? 0 : 750, drawT = RM.matches ? 0 : Math.min(2600, 900 + total * 2.2);
+  cancelAnimationFrame(draw);
+  const frame = now => {
+    const t = now - t0;
+    if (t < camT) { const e = ease(t / camT); setVB(from.map((a, i) => a + (to[i] - a) * e)); }
+    else if (vb !== to) setVB(to);
+    const f = drawT ? Math.max(0, Math.min(1, (t - camT) / drawT)) : 1, upto = total * f;
+    let acc = 0, head = null;
+    segs.forEach(s => {
+      const vis = Math.max(0, Math.min(s.L, upto - acc));
+      s.p.forEach(p => { if (!(rc && f >= 1 && p.classList.contains("ln"))) p.setAttribute("stroke-dasharray", `${vis} ${s.L + 1}`); });
+      if (vis > 0 && vis < s.L) head = s.p[1].getPointAtLength(vis);
+      if (vis >= s.L && upto - acc >= s.L) head = s.p[1].getPointAtLength(s.L);
+      acc += s.L;
+    });
+    if (head && f < 1) { ["dot", "glow"].forEach(id => { $(id).setAttribute("cx", head.x); $(id).setAttribute("cy", head.y); }); $("dot").setAttribute("opacity", 1); $("glow").setAttribute("opacity", .45); }
+    else { $("dot").setAttribute("opacity", 0); $("glow").setAttribute("opacity", 0); }
+    if (f < 1 || t < camT) draw = requestAnimationFrame(frame);
+    else {
+      if (rc) segs.forEach(s => { const l = s.p[1]; l.dataset.full = 1; }); restyle();
+      gs.forEach(g => $("done").appendChild(g)); $("cur").innerHTML = ""; draw = null; if (done) done();
+    }
+  };
+  draw = requestAnimationFrame(frame);
+}
+function finishNow() { if (draw) { cancelAnimationFrame(draw); draw = null; } }
+function dots(n, rcOn) { [...$("dots").children].forEach((d, i) => d.classList.toggle("on", i < 6 ? i <= n : !!rcOn)); }
+function setText(num, t, x, rc) { $("num").textContent = num; $("num").classList.toggle("rc", !!rc); $("tt").textContent = t; $("tx").textContent = x; }
+
+function show(i) {
+  finishNow(); idx = i; mode = "step"; $("guess").hidden = true; $("fb").hidden = true; $("nav").hidden = false;
+  $("done").innerHTML = ""; $("cur").innerHTML = "";
+  D.mol.slice(0, i).forEach(m => mkPaths(m.paths, false).forEach(g => $("done").appendChild(g))); restyle();
+  setText(i + 1, STEPS[i].t, STEPS[i].x); dots(i);
+  $("back").hidden = false; $("nav").classList.remove("solo"); $("next").textContent = "Next →";
+  $("hint").hidden = i > 0;
+  play(D.mol[i], false);
+}
+function ask() {
+  finishNow(); mode = "ask"; $("nav").hidden = true; $("guess").hidden = false; $("fb").hidden = true;
+  setText("?", "Some ethane did not crack.", "Where does it go? Tap your guess.", true); dots(5, false);
+  const from = vb.slice(), to = fit(D.mol[6].view), t0 = performance.now();
+  const f = now => { const e = RM.matches ? 1 : Math.min(1, (now - t0) / 700); setVB(from.map((a, i) => a + (to[i] - a) * ease(e))); if (e < 1) draw = requestAnimationFrame(f); else draw = null; };
+  draw = requestAnimationFrame(f);
+}
+function reveal(g) {
+  mode = "recycle"; $("guess").hidden = true; $("nav").hidden = false;
+  $("fb").hidden = false; $("fb").textContent = g === "back" ? "Right. It goes round again." : "Not quite. It is kept and sent round again.";
+  setText("7", RECYCLE.t, RECYCLE.x, true); dots(5, true);
+  $("next").textContent = "Play again ↺"; $("back").hidden = false; $("nav").classList.remove("solo");
+  play(D.mol[6], true);
+}
+function start() {
+  finishNow(); mode = "start"; idx = -1; $("done").innerHTML = ""; $("cur").innerHTML = ""; $("guess").hidden = true; $("fb").hidden = true; $("nav").hidden = false;
+  setText("▶", "Follow the gas", "Trace ethane through our plant, from the furnace to the ethylene outlet."); dots(-1);
+  $("back").hidden = true; $("nav").classList.add("solo"); $("next").textContent = "Start"; $("hint").hidden = false; setVB(fit(FULL));
+}
+function next() {
+  if (draw) { return; }
+  if (mode === "start") show(0);
+  else if (mode === "step") { if (idx < 5) show(idx + 1); else ask(); }
+  else if (mode === "recycle") start();
+}
+$("next").onclick = next;
+$("back").onclick = () => { if (mode === "recycle") { ask(); } else if (mode === "step") { if (idx > 0) show(idx - 1); else start(); } };
+$("map").onclick = () => { if (mode !== "ask") next(); };
+document.querySelectorAll("#guess .btn").forEach(b => b.onclick = () => reveal(b.dataset.g));
+new ResizeObserver(() => { if (!draw) { if (mode === "start") setVB(fit(FULL)); else restyle(); } }).observe(sv);
+start();
+window.__gas = {get mode() { return mode; }, get idx() { return idx; }, get busy() { return !!draw; }};
+</script>
+</body>
+</html>

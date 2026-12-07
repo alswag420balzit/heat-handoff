@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5C3A2A">
+<meta name="referrer" content="no-referrer">
+<title>Would you build it? · Explore the Ethylene Plant · Poster 77</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%235C3A2A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3E77%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+.q{display:flex;gap:14px;align-items:center;margin:8px 0 2px}
+.q svg{flex:none;width:76px;height:76px}
+.q h2{margin:0}
+.res{background:#fff;border-radius:16px;padding:14px 14px 12px;margin:12px 0;border:1px solid var(--line)}
+.res .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--grey);margin:10px 0 4px}
+.res .lab b{font-size:26px;color:var(--brown)}
+.res .lab b small{font-size:14px;font-weight:600;color:var(--grey);margin-left:4px}
+.track{position:relative;height:26px;background:#F0E9E1;border-radius:8px;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;width:0;transition:width .9s cubic-bezier(.3,.7,.3,1)}
+.f1{background:var(--brown)} .f2{background:var(--copper)}
+.scale{display:flex;justify-content:space-between;font-size:12.5px;color:var(--grey);margin-top:4px}
+.verdict{font-size:19px;font-weight:800;color:var(--brown);margin:12px 0 2px}
+.fb{border-left:4px solid var(--copper);background:#fff;padding:10px 12px;border-radius:0 12px 12px 0;margin:10px 0 0;font-weight:600}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 10px}
+.fig{display:block;width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 6px 8px;cursor:zoom-in;text-align:left;font:inherit;color:var(--ink)}
+.fig img{display:block;width:100%;aspect-ratio:2.15;object-fit:contain;background:#fff;border-radius:6px}
+.fig span{display:block;font-size:13px;font-weight:700;color:var(--brown);margin-top:6px}
+.fig span small{display:block;font-weight:500;color:var(--grey)}
+#lb{position:fixed;inset:0;z-index:30;background:rgba(30,22,17,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 10px 18px}
+#lb img{max-width:100%;max-height:calc(100% - 90px);background:#fff;border-radius:8px}
+#lb p{color:#F3E6D8;font-size:14px;text-align:center;max-width:640px;margin:12px 8px 0}
+#lb button{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:var(--brown);font:inherit;font-weight:800;font-size:16px}
+</style>
+</head>
+<body>
+<div class="bar"><a class="home" href="../"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10L10 3l8 7M5 8.5V17h4v-5h2v5h4V8.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+  <span class="tt">Would you build it?</span><span class="no">77</span></div>
+<main>
+  <div class="q">
+    <svg viewBox="0 0 76 76" aria-hidden="true"><path d="M2 20h52l14 16-14 16H2z" fill="#B8733A"/><circle cx="60" cy="36" r="3.5" fill="#FAF7F2"/>
+      <text x="27" y="41.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="system-ui,Segoe UI,Arial">−20%</text>
+      <path d="M64 56v12M58 63l6 6 6-6" fill="none" stroke="#5C3A2A" stroke-width="4" stroke-linejoin="round"/></svg>
+    <div><p class="kicker">Would you build it?</p><h2>Ethylene sells for 20&nbsp;%&nbsp;less.</h2></div>
+  </div>
+  <p id="ask" style="font-size:17px">What happens to the plant's estimated value? Make a guess.</p>
+  <div class="stack" id="guess" role="group" aria-label="Your guess">
+    <button class="btn" data-g="small">It hardly changes</button>
+    <button class="btn" data-g="half">It falls by about half</button>
+    <button class="btn" data-g="neg">It drops below zero</button>
+  </div>
+
+  <section id="out" hidden aria-live="polite">
+    <div class="res">
+      <p class="note" style="margin:0">Estimated net present value (NPV)</p>
+      <div class="lab"><span>Report price · 3,750 SAR/t</span><b>5.44<small>bn SAR</small></b></div>
+      <div class="track"><div class="fill f1" id="b1"></div></div>
+      <div class="lab"><span>20&nbsp;% lower · 3,000 SAR/t</span><b id="v2">5.44<small>bn SAR</small></b></div>
+      <div class="track"><div class="fill f2" id="b2"></div></div>
+      <div class="scale" aria-hidden="true"><span>0</span><span>4</span><span>8 bn SAR</span></div>
+      <p class="verdict">It falls by almost half, but stays above zero.</p>
+      <p style="margin:0">Of all the risks the report tested, the ethylene price matters most.</p>
+      <div class="fb" id="fb"></div>
+    </div>
+    <p class="kicker" style="margin-top:14px">From the report · tap to enlarge</p>
+    <div class="figs">
+      <button class="fig" data-i="0"><img src="fig6-1_cumulative_cash_flow.png" alt="Report Figure 6.1, cumulative cash flow" loading="lazy"><span>Fig. 6.1<small>Cumulative cash flow</small></span></button>
+      <button class="fig" data-i="1"><img src="fig6-2_npv_sensitivity.png" alt="Report Figure 6.2, NPV sensitivity" loading="lazy"><span>Fig. 6.2<small>NPV sensitivity</small></span></button>
+    </div>
+    <p class="note">Design estimates under the report's assumptions: 2023 cost basis, 10&nbsp;% discount rate, 20 years. The NPV reaches zero at a break-even price of about 2,151&nbsp;SAR/t.
+      The 3,750&nbsp;SAR/t price is a polymer-grade price used as a proxy for the 99.11&nbsp;mol% product.</p>
+    <button class="btn" id="again">Try again ↺</button>
+  </section>
+</main>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged report figure"><button id="lbx">✕ Close</button><img id="lbi" alt=""><p id="lbc"></p></div>
+<script>
+const $ = id => document.getElementById(id), RM = matchMedia("(prefers-reduced-motion: reduce)");
+const FB = {small: "Not quite. Price is the project's biggest risk.", half: "Right. The value drops from 5.44 to 2.89 billion SAR.", neg: "Not that far. It is still worth 2.89 billion SAR."};
+const FIGS = [["fig6-1_cumulative_cash_flow.png", "Figure 6.1: Cumulative cash flow of the project (undiscounted and discounted at 10 %). CHE 497 design report."],
+              ["fig6-2_npv_sensitivity.png", "Figure 6.2: Sensitivity of the net present value to the main economic variables. CHE 497 design report."]];
+function reveal(g) {
+  document.querySelectorAll("#guess .btn").forEach(b => { b.setAttribute("aria-pressed", b.dataset.g === g); b.disabled = true; });
+  $("out").hidden = false; $("fb").textContent = FB[g];
+  $("b1").style.width = $("b2").style.width = (5.44 / 8 * 100) + "%";
+  const go = () => {
+    $("b2").style.width = (2.89 / 8 * 100) + "%";
+    const t0 = performance.now(), d = RM.matches ? 0 : 900;
+    const step = now => { const f = d ? Math.min(1, (now - t0) / d) : 1, v = 5.44 + (2.89 - 5.44) * (1 - Math.pow(1 - f, 3));
+      $("v2").innerHTML = v.toFixed(2) + "<small>bn SAR</small>"; if (f < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  setTimeout(go, RM.matches ? 0 : 450);
+  setTimeout(() => $("out").scrollIntoView({behavior: RM.matches ? "auto" : "smooth", block: "start"}), 60);
+}
+document.querySelectorAll("#guess .btn").forEach(b => b.onclick = () => reveal(b.dataset.g));
+$("again").onclick = () => {
+  $("out").hidden = true; $("b2").style.width = "0"; $("v2").innerHTML = "5.44<small>bn SAR</small>";
+  document.querySelectorAll("#guess .btn").forEach(b => { b.removeAttribute("aria-pressed"); b.disabled = false; }); scrollTo({top: 0});
+};
+document.querySelectorAll(".fig").forEach(b => b.onclick = () => { const [s, c] = FIGS[+b.dataset.i]; $("lbi").src = s; $("lbi").alt = c; $("lbc").textContent = c; $("lb").hidden = false; $("lbx").focus(); });
+$("lb").onclick = () => { $("lb").hidden = true; };
+addEventListener("keydown", e => { if (e.key === "Escape") $("lb").hidden = true; });
+</script>
+</body>
+</html>

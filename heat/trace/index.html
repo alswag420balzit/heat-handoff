@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5C3A2A">
+<title>Follow the Heat · Poster 77 · Advanced Design of an Ethylene Plant</title>
+<meta name="description" content="Poster 77, CHE 497 graduation project: where the heat of the cracked gas goes in an ethane steam cracker.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%235C3A2A%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27Arial%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27%3E77%3C/text%3E%3C/svg%3E">
+<style>
+:root{--sheet:#FAF7F2;--card:#FFFFFF;--brown:#5C3A2A;--ink:#33261E;--grey:#6E6159;--copper:#B8733A;--line:#E3D8CC;
+  --steam:#D9480F;--bfw:#1C6FC4;--quench:#C98A00;--npv:#4A6FA5;--red:#B5403D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--sheet);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.4}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px) 16px;padding-top:max(10px,env(safe-area-inset-top));
+  border-bottom:1px solid var(--line);font-size:14px;color:var(--grey)}
+.top .no{flex:none;background:var(--brown);color:#fff;border-radius:8px;padding:3px 9px;font-weight:800;font-size:15px}
+.top .tt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--brown);font-weight:600}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+section{display:none} section.on{display:block}
+h1{font-size:clamp(26px,7.4vw,34px);line-height:1.15;color:var(--brown);margin:8px 0 14px;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.2;color:var(--brown);margin:4px 0 6px}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin:6px 0 0}
+p{margin:0 0 12px}
+.lead{font-size:18px}
+.note{font-size:14px;color:var(--grey)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border-radius:14px;border:2px solid var(--copper);
+  background:var(--card);color:var(--brown);font:inherit;font-size:18px;font-weight:700;padding:12px 16px;cursor:pointer;text-align:center}
+.btn.primary{background:var(--copper);color:#fff}
+.btn:focus-visible,.link:focus-visible{outline:3px solid #1C6FC4;outline-offset:2px}
+.btn[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff}
+.stack{display:grid;gap:10px;margin:14px 0}
+.row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:14px}
+.link{background:none;border:0;color:var(--brown);text-decoration:underline;font:inherit;font-size:16px;padding:12px 4px;cursor:pointer;min-height:48px}
+.feedback{border-left:4px solid var(--copper);background:#fff;padding:12px 14px;border-radius:0 12px 12px 0;margin:6px 0 14px}
+/* map */
+.map{position:relative;width:100%;aspect-ratio:1.18;max-height:52vh;background:var(--sheet);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0 12px;touch-action:pan-y}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lab{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:13px;font-weight:700;line-height:1.15;
+  background:#fff;border:2px solid currentColor;border-radius:999px;padding:3px 8px;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.lab.b{transform:translate(-50%,10px)} .lab.t{transform:translate(-50%,calc(-100% - 10px))}
+.lab.r{transform:translate(10px,-50%)} .lab.l{transform:translate(calc(-100% - 10px),-50%)}
+.lab span{color:var(--ink)}
+.steps{display:flex;gap:6px;align-items:center;margin:2px 0 0;font-size:14px;color:var(--grey)}
+.steps i{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-weight:800;color:#fff;font-size:14px;opacity:.35}
+.steps i.on{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.big{font-size:40px;font-weight:800;line-height:1.05;margin:2px 0 0}
+.big small{display:block;font-size:15px;font-weight:600;color:var(--grey);margin-top:4px}
+.legend{display:grid;gap:8px;margin:10px 0 14px}
+.legend div{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:10px 12px}
+.legend svg{width:44px;height:14px}
+.legend b{font-size:17px}
+.legend em{font-style:normal;font-weight:800}
+.hero{background:#fff;border-radius:14px;padding:14px;margin:4px 0 12px;border-left:6px solid var(--copper)}
+.hero .big{color:var(--brown)}
+.cards{display:grid;gap:10px;margin:8px 0 6px}
+.cards .btn{flex-direction:column;align-items:flex-start;text-align:left;min-height:76px}
+.cards .btn small{font-weight:500;font-size:15px;color:var(--grey)}
+.npv{background:#fff;border-radius:14px;padding:16px;margin:12px 0}
+.npv .big{color:var(--npv);font-size:48px}
+.track{position:relative;height:30px;background:#F0E9E1;border-radius:8px;margin:14px 0 4px;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--npv);border-radius:8px;transition:width .5s ease}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--grey)}
+footer{font-size:13px;color:var(--grey);text-align:center;padding:10px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.cards .btn.primary small{color:#FFF4EA}
+.stage{position:relative;width:100%;aspect-ratio:.78;max-height:max(280px,calc(100vh - 280px));max-height:max(280px,calc(100svh - 280px));background:linear-gradient(#FFFFFF,#F3ECE3);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0 12px}
+.stage .tag{position:absolute;left:8px;top:7px;z-index:2;font-size:13px;font-weight:700;color:var(--grey);background:rgba(255,255,255,.9);border-radius:8px;padding:2px 7px}
+.stage.still .tag{display:none}
+.stage.still{aspect-ratio:380/540;max-height:none;min-height:0}
+.stage .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--grey);font-size:16px}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#FAF7F2}
+.stage .lab{font-size:12px;padding:3px 7px;white-space:normal;width:max-content;max-width:118px;text-align:center;border-radius:10px}
+.turn{display:grid;gap:2px;margin:0 0 8px;font-size:15px;color:var(--grey)}
+.turn input{width:100%;height:44px;margin:0;accent-color:var(--copper)}
+.fluids{display:grid;gap:8px;margin:12px 0}
+.fluids>div{display:grid;grid-template-columns:12px 1fr;gap:12px;background:#fff;border-radius:12px;padding:10px 12px}
+.fluids i{display:block;border-radius:6px}
+.findrow{display:flex;gap:14px;align-items:flex-start;margin:10px 0 4px}
+.poster{position:relative;flex:none;width:112px;aspect-ratio:33/46;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{width:100%;height:100%;display:block}
+.ring{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border:3px solid var(--steam);border-radius:50%;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}
+@keyframes pulse{from{transform:scale(.8)}to{transform:scale(1.35)}}
+@media (prefers-reduced-motion: no-preference){.ring{animation:pulse 1.2s ease-in-out infinite alternate}}
+@media (prefers-reduced-motion: reduce){.fill{transition:none}}
+@media (min-width:700px){.map{aspect-ratio:1.5}}
+#map2{aspect-ratio:1.69}
+.top{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.96)}
+.home{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:44px;padding:0 15px 0 12px;border-radius:999px;background:var(--brown);color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.home:focus-visible{outline:3px solid #1C6FC4;outline-offset:2px}
+a.btn{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="top"><a class="home" href="../../"><svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path d="M2 10L10 3l8 7M5 8.5V17h4v-5h2v5h4V8.5" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a><span class="tt">Trace the heat</span><span class="no" aria-label="Poster number" style="margin-left:auto">77</span></div>
+<main>
+  <!-- 1. question and guess -->
+  <section id="s-intro" class="on" aria-labelledby="q">
+    <p class="kicker">Follow the heat · 30 seconds</p>
+    <h1 id="q">The gas leaves the furnace at 835&nbsp;°C. Where does its heat go?</h1>
+    <p class="lead">Make a quick guess.</p>
+    <div class="stack" role="group" aria-label="Your guess">
+      <button class="btn guess" data-g="waste">Thrown away to cooling water</button>
+      <button class="btn guess" data-g="reuse">Put back to work in the plant</button>
+    </div>
+    <div id="fb" class="feedback" hidden aria-live="polite"></div>
+    <button id="go" class="btn primary" hidden>Follow the heat →</button>
+    <p style="text-align:center;margin:6px 0 0"><button class="link" id="skip">Skip the guess</button></p>
+  </section>
+
+  <!-- 2. three routes, one at a time -->
+  <section id="s-route" aria-labelledby="rt">
+    <div class="steps" id="rsteps" aria-hidden="true"></div>
+    <p class="kicker" id="rk"></p>
+    <h2 id="rt"></h2>
+    <div class="map" id="map" role="img" aria-label=""></div>
+    <p class="big" id="rv"></p>
+    <p id="rx" style="margin-top:10px"></p>
+    <p class="note" id="rr"></p>
+    <div class="row"><button class="btn" id="rb">← Back</button><button class="btn primary" id="rn">Next route →</button></div>
+  </section>
+
+  <!-- 3. reveal -->
+  <section id="s-close" aria-labelledby="ct">
+    <p class="kicker">All three routes</p>
+    <h2 id="ct">Find these three routes on Poster&nbsp;77</h2>
+    <div class="map" id="map2" role="img" aria-label="The full flowsheet with the three heat routes highlighted: orange steam, blue feedwater, amber quench water."></div>
+    <div class="legend" id="legend"></div>
+    <div class="hero">
+      <p class="big">122 MW<small>recovered in E-101A + E-101B combined, raising about 191.7 t/h of steam</small></p>
+      <p style="margin:10px 0 0">plus <b>33.85 MW</b> of quench heat reused in the column reboilers.</p>
+    </div>
+    <p class="note">Design estimates from the CHE 497 design report. *Steam pressure and the 3.5 bar(a) steam users are preliminary.
+      The flowsheet shows one of three E-101 trains.</p>
+    <p class="kicker" style="margin-top:18px">Keep exploring</p>
+    <div class="cards">
+      <button class="btn primary" id="to-3d">Open the exchanger in 3D<small>E-101A, where route 1 begins</small></button>
+      <a class="btn" id="to-mol" href="../../gas/">Follow the gas<small>Ethane through cracking, separation and back again</small></a>
+      <a class="btn" id="to-npv" href="../../build/">Would you build it?<small>Cut the ethylene price by 20 % and watch the value</small></a>
+    </div>
+    <p style="text-align:center;margin:4px 0 0"><button class="link" id="replay">Replay Follow the heat</button></p>
+  </section>
+
+  <!-- 3a. the exchanger E-101A, loaded only when opened -->
+  <section id="s-3d" aria-labelledby="xt">
+    <p class="kicker" style="color:#B23A0A">Route 1 starts here · E-101A</p>
+    <h2 id="xt">Inside the exchanger <span style="white-space:nowrap">E-101A</span></h2>
+    <div class="stage" id="stage" role="img" aria-label="Schematic cutaway of E-101A, not to scale. Hot cracked gas enters at the top at 835 °C, flows down inside the tubes and leaves at the bottom at 350 °C for E-101B. Water from drum F-103 enters the shell low down and boils at 257 °C, and the steam and water rise back up to drum F-103.">
+      <span class="tag">Schematic cutaway · not to scale</span>
+      <div class="msg" id="xmsg">Loading the model…</div>
+    </div>
+    <button class="btn primary" id="xopen" disabled>Open the shell</button>
+    <div class="turn" id="xturn" hidden><label for="yaw">Drag sideways on the model, or use the slider, to turn it.</label>
+      <input type="range" id="yaw" min="-180" max="180" step="1" value="0"></div>
+    <p style="text-align:center;margin:0" id="xagain-w" hidden><button class="link" id="xagain">Play the flow again</button></p>
+    <p class="note" id="xstill" hidden></p>
+    <div class="fluids">
+      <div><i style="background:linear-gradient(#D9352A,#C27A30)"></i><span><b style="color:#A62C22">Hot cracked gas · inside the tubes</b><br>
+        Enters at the top at 835&nbsp;°C and leaves at the bottom at 350&nbsp;°C. It is down to 650&nbsp;°C after about 33&nbsp;ms.</span></div>
+      <div><i style="background:#1C6FC4"></i><span><b style="color:#155A9E">Water · shell side, around the tubes</b><br>
+        Boils at 257.4&nbsp;°C and 45&nbsp;bar(a)*. Water comes down from drum F-103, and the steam and water rise back up to it (thermosiphon).</span></div>
+    </div>
+    <p>One E-101A transfers <b>31.03&nbsp;MW</b>; the three operating trains together give <b>93.1&nbsp;MW</b> (design estimates).
+      The real exchanger has 613 tubes, 9.33&nbsp;m long, in a bundle 1.30&nbsp;m across. The model shows 19.</p>
+    <p class="note">*Steam pressure preliminary. Nozzle positions are schematic.</p>
+    <button class="btn primary" id="to-rem">Follow the remaining heat →</button>
+    <p style="text-align:center;margin:4px 0 0"><button class="link" id="x-back">← Back to the flowsheet</button></p>
+  </section>
+
+  <!-- 3b. last stop: find E-101A on the printed poster -->
+  <section id="s-find" aria-labelledby="ft">
+    <p class="kicker">Last stop</p>
+    <h2 id="ft">Find <span style="white-space:nowrap">E-101A</span> on Poster&nbsp;77</h2>
+    <div class="findrow">
+      <div class="poster"><img id="pthumb" alt="Poster 77 in miniature, with E-101A circled in the flowsheet" width="112" height="156"><span class="ring" style="left:39.0%;top:31.0%"></span></div>
+      <p style="margin:0">Look in the large flowsheet in the upper half of the poster, left of centre. E-101A sits just below drum F-103, where the orange route starts.</p>
+    </div>
+    <div class="map" id="map4" role="img" aria-label="Close-up of the flowsheet around E-101A, where the orange steam route starts."></div>
+    <p style="text-align:center;margin:4px 0 0"><button class="link" id="f-replay">Replay Follow the heat</button></p>
+    <p style="text-align:center;margin:0"><button class="link" id="f-home">Back to the three routes</button></p>
+  </section>
+
+  <!-- 4. follow a molecule -->
+  <section id="s-mol" aria-labelledby="mt">
+    <p class="kicker" id="mk"></p>
+    <h2 id="mt"></h2>
+    <div class="map" id="map3" role="img" aria-label=""></div>
+    <p id="mx"></p>
+    <div class="row"><button class="btn" id="mb">← Back</button><button class="btn primary" id="mn">Next →</button></div>
+    <p style="text-align:center;margin:4px 0 0"><button class="link" id="m-home">Back to the three routes</button></p>
+  </section>
+
+  <!-- 5. would you still build it -->
+  <section id="s-npv" aria-labelledby="nt">
+    <p class="kicker">Would you still build it?</p>
+    <h2 id="nt">What if ethylene sells for 20&nbsp;% less?</h2>
+    <p>Choose the ethylene selling price. Everything else stays as in the report.</p>
+    <div class="stack" role="group" aria-label="Ethylene selling price">
+      <button class="btn price" data-p="base" aria-pressed="true">Report price · 3,750 SAR/t</button>
+      <button class="btn price" data-p="low" aria-pressed="false">20 % lower · 3,000 SAR/t</button>
+    </div>
+    <div class="npv" aria-live="polite">
+      <p class="note" style="margin:0">Estimated net present value</p>
+      <p class="big" id="npv">5.44<small>billion SAR</small></p>
+      <div class="track" aria-hidden="true"><div class="fill" id="bar" style="width:68%"></div></div>
+      <div class="scale" aria-hidden="true"><span>0</span><span>4</span><span>8 bn SAR</span></div>
+      <p id="nv" style="margin:12px 0 0"></p>
+    </div>
+    <p class="note">Design estimates under the report's assumptions: 2023 cost basis, 10 % discount rate, 20 years.
+      The NPV reaches zero at a break-even price of about 2,151 SAR/t. The 3,750 SAR/t price is a polymer-grade price used as a proxy for the 99.11 mol% product.</p>
+    <p style="text-align:center;margin:4px 0 0"><button class="link" id="n-home">Back to the three routes</button></p>
+  </section>
+</main>
+<footer>Poster 77 · CHE 497 Graduation Project · Chemical Engineering, King Saud University</footer>
+
+<script>
+const D = {"img": [760, 990, 2050, 1215], "heat": [{"key": "steam", "n": 1, "color": "#D9480F", "ink": "#B23A0A", "name": "Make steam", "where": "E-101A", "value": "93.1 MW", "valueNote": "transferred from the hot gas", "text": "The 835 °C gas passes through E-101A and cools to 350 °C. Its heat boils water from drum F-103 into 45 bar(a)* steam, which runs the dilution-steam generator, the T-102 reboiler and the deaerator, and E-103 and E-109 (3.5 bar(a)*).", "routeText": "Orange route: from E-101A up to the 45 bar(a)* steam header across the top, then down to its users.", "paths": [[[1275.5, 1340.3], [1275.5, 1397.3]], [[1300.1, 1398.9], [1300.1, 1341.9]], [[1229.3, 1303.4], [1229.3, 1046.2], [798.1, 1046.2], [798.1, 1640.6], [819.7, 1640.6]], [[1229.3, 1046.2], [2769.3, 1046.2], [2769.3, 2062.6], [2184.1, 2062.6], [2184.1, 1924.0], [2261.1, 1924.0]], [[1387.9, 1046.2], [1387.9, 1264.9]], [[2438.2, 1046.2], [2438.2, 1462.0]], [[1645.1, 1924.0], [1645.1, 2016.4]]], "views": [[1130, 1250, 380, 300], [770, 1000, 2030, 1100]], "labels": [[{"x": 1288, "y": 1416, "t": "E-101A · 93.1 MW", "d": "b"}, {"x": 1229, "y": 1150, "t": "steam up to the header", "d": "l"}], [{"x": 1900, "y": 1046, "t": "45 bar(a)* steam header", "d": "b"}, {"x": 820, "y": 1641, "t": "dilution-steam generator", "d": "t"}, {"x": 1388, "y": 1265, "t": "deaerator", "d": "b"}, {"x": 2261, "y": 1924, "t": "T-102 reboiler, 10 bar(a)", "d": "t"}, {"x": 2438, "y": 1462, "t": "E-103*", "d": "r"}, {"x": 1645, "y": 2016, "t": "E-109*", "d": "b"}]]}, {"key": "bfw", "n": 2, "color": "#1C6FC4", "ink": "#155A9E", "name": "Warm the feedwater", "where": "E-101B", "value": "28.9 MW", "valueNote": "to preheat boiler feedwater", "text": "Next, E-101B cools the gas from 350 to 161 °C. Its heat warms boiler feedwater from 120 to 242 °C on the way to drum F-103, so the water arrives hot, ready to boil in E-101A.", "routeText": "Blue route: feedwater comes down into E-101B at 120 °C and leaves at 242 °C for drum F-103.", "paths": [[[1406.4, 1303.4], [1406.4, 1400.4]], [[1378.7, 1400.4], [1378.7, 1324.9], [1320.2, 1324.9]]], "views": [[1215, 1225, 300, 245]], "labels": [[{"x": 1393, "y": 1416, "t": "E-101B · 28.9 MW", "d": "b"}, {"x": 1406, "y": 1303, "t": "feedwater in, 120 °C", "d": "r"}, {"x": 1320, "y": 1325, "t": "242 °C to drum F-103", "d": "t"}]]}, {"key": "quench", "n": 3, "color": "#C98A00", "ink": "#7E5600", "name": "Heat the columns", "where": "T-101 and T-103 reboilers", "value": "33.85 MW", "valueNote": "to the T-101 and T-103 reboilers", "text": "The quench tower T-104 cools the gas to 40 °C. E-101C passes that heat to water warmed from 25 to 45 °C, which runs the T-101 reboiler (6.45 MW) and then the T-103 reboilers (27.40 MW) before returning at 26 °C.", "routeText": "Amber route: warm water leaves E-101C, runs right along the bottom to the T-101 reboiler, then back to the T-103 reboilers.", "paths": [[[1575.8, 1816.2], [1575.8, 1700.7]], [[1595.8, 1679.1], [1853.0, 1679.1], [1853.0, 2135.0], [2610.7, 2135.0], [2610.7, 1945.6]], [[2589.1, 1945.6], [2589.1, 2098.0], [1979.3, 2098.0], [1979.3, 1945.6]], [[1957.7, 1945.6], [1957.7, 2171.9], [1783.7, 2171.9]]], "views": [[1470, 1600, 330, 270], [1530, 1630, 1130, 590]], "labels": [[{"x": 1586, "y": 1690, "t": "E-101C · water 25 → 45 °C", "d": "r"}], [{"x": 1596, "y": 1679, "t": "E-101C", "d": "t"}, {"x": 2611, "y": 1946, "t": "T-101 reboiler · 6.45 MW", "d": "t"}, {"x": 1979, "y": 1946, "t": "T-103 reboilers · 27.40 MW", "d": "t"}, {"x": 1784, "y": 2172, "t": "back at 26 °C", "d": "b"}]]}], "mol": [{"n": 1, "title": "Fresh ethane comes in", "text": "Fresh ethane joins recycled ethane and dilution steam in the mixer M-101.", "paths": [[[905.9, 1408.1], [905.9, 1497.4]], [[905.9, 1611.4], [905.9, 1534.4]]], "view": [717, 1338, 378, 343]}, {"n": 2, "title": "The furnace cracks it", "text": "In furnace R-101 the gas is heated to 835 °C for about 0.62 s. About 77 % of the ethane breaks apart, into ethylene and hydrogen (77.4 % conversion, report Fig. 3.4).", "paths": [[[927.5, 1515.9], [1067.6, 1515.9], [1144.6, 1495.9], [1067.6, 1475.9], [1144.6, 1455.8], [1067.6, 1435.8], [1126.1, 1415.8], [1190.8, 1415.8]]], "view": [848, 1316, 423, 300]}, {"n": 3, "title": "Cooled fast, heat kept", "text": "E-101A, E-101B and the quench tower T-104 cool the gas from 835 to 40 °C. That heat is what you followed in Follow the heat.", "paths": [[[1190.8, 1415.8], [1444.9, 1415.8], [1444.9, 1531.3], [1477.2, 1531.3]], [[1498.8, 1531.3], [1498.8, 1303.4], [1598.9, 1303.4], [1598.9, 1385.0], [1628.2, 1385.0]]], "view": [1111, 1231, 597, 373]}, {"n": 4, "title": "Squeezed, cleaned, dried, chilled", "text": "C-101 compresses the gas to 30 bar, R-102 turns acetylene into ethylene, D-101 removes the last water and the feed chiller cools it.", "paths": [[[1652.8, 1361.9], [1652.8, 1324.9], [1706.7, 1324.9], [1706.7, 1415.8], [2150.2, 1415.8]]], "view": [1573, 1165, 657, 411]}, {"n": 5, "title": "Three columns split the gases", "text": "T-101 takes off hydrogen and methane, T-102 removes the heavier C₃+ gases, and T-103 separates ethylene from ethane.", "paths": [[[2150.2, 1415.8], [2738.5, 1415.8], [2738.5, 1731.5], [2684.6, 1731.5]], [[2661.5, 1870.1], [2661.5, 1924.0], [2619.9, 1924.0]], [[2579.9, 1924.0], [2415.1, 1924.0], [2415.1, 1731.5], [2368.9, 1731.5]], [[2345.8, 1592.9], [2345.8, 1546.7], [2253.4, 1546.7]], [[2222.6, 1562.1], [2222.6, 1731.5], [2053.2, 1731.5]]], "view": [1973, 1346, 845, 648]}, {"n": 6, "title": "Ethylene leaves the top", "text": "Ethylene leaves the top of T-103 at 99.11 mol%: about 499,640 tonnes a year (design estimate).", "paths": [[[2030.1, 1592.9], [2030.1, 1546.7], [1988.5, 1546.7]], [[1906.9, 1562.1], [1906.9, 1631.4], [1806.8, 1631.4]]], "view": [1727, 1439, 383, 300]}, {"n": 7, "title": "Unconverted ethane goes back", "text": "Ethane that did not crack leaves the bottom of T-103, is let down in V-103, warmed in E-109 and returns to M-101 for another pass through the furnace.", "paths": [[[2030.1, 1870.1], [2030.1, 1924.0], [1899.2, 1924.0], [1899.2, 2039.5], [782.7, 2039.5], [782.7, 1515.9], [884.3, 1515.9]]], "view": [703, 1338, 1407, 880]}]};
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+
+/* load the flowsheet once, as soon as the page opens, and retry if a weak mobile connection drops it */
+const FLOW = new Promise(res => {
+  let n = 0;
+  const go = () => {
+    const im = new Image(), src = "flowsheet.png" + (n ? "?retry=" + n : "");
+    im.onload = () => res(src);
+    im.onerror = () => { if (++n < 4) setTimeout(go, 700 * n); else res("flowsheet.png"); };
+    im.src = src;
+  };
+  go();
+});
+
+/* ---------- map widget: the printed flowsheet, a veil, highlighted paths and text labels that stay readable ---------- */
+function makeMap(host) {
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  const [ix, iy, iw, ih] = D.img;
+  svg.innerHTML = `<image x="${ix}" y="${iy}" width="${iw}" height="${ih}" preserveAspectRatio="none"/>
+    <rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#FAF7F2" opacity="0" class="veil"/><g class="hl"></g>`;
+  host.appendChild(svg);
+  FLOW.then(src => svg.querySelector("image").setAttribute("href", src));
+  const labs = document.createElement("div"); host.appendChild(labs);
+  const m = {host, svg, labs, vb: D.img.slice(), labels: [], anim: 0};
+  m.set = vb => { m.vb = vb; svg.setAttribute("viewBox", vb.join(" ")); place(m); };
+  m.set(D.img.slice());
+  new ResizeObserver(() => place(m)).observe(host);
+  return m;
+}
+function place(m) {
+  const w = m.host.clientWidth, h = m.host.clientHeight, [x, y, vw, vh] = m.vb;
+  const s = Math.min(w / vw, h / vh), ox = (w - vw * s) / 2, oy = (h - vh * s) / 2;
+  const hr = m.host.getBoundingClientRect(), hx = hr.left + m.host.clientLeft, hy = hr.top + m.host.clientTop, done = [];
+  m.labels.forEach(L => {
+    const px = ox + (L.x - x) * s, py = oy + (L.y - y) * s;
+    L.el.style.left = px + "px"; L.el.style.top = py + "px"; L.el.style.margin = "0";
+    const out = px < 4 || px > w - 4 || py < 4 || py > h - 4;
+    L.el.style.visibility = out ? "hidden" : "visible";
+    if (out) return;
+    /* keep every label inside the map and clear of the labels already placed */
+    const r = L.el.getBoundingClientRect();
+    const b = {l: r.left - hx, r: r.right - hx, t: r.top - hy, b: r.bottom - hy};
+    let dx = b.l < 4 ? 4 - b.l : (b.r > w - 4 ? w - 4 - b.r : 0);
+    let dy = b.t < 4 ? 4 - b.t : (b.b > h - 4 ? h - 4 - b.b : 0);
+    b.l += dx; b.r += dx; b.t += dy; b.b += dy;
+    for (let k = 0; k < 6; k++) {
+      const o = done.find(q => b.l < q.r + 3 && b.r > q.l - 3 && b.t < q.b + 3 && b.b > q.t - 3);
+      if (!o) break;
+      const down = o.b + 4 - b.t, up = o.t - 4 - b.b, d = b.b + down <= h - 4 ? down : up;
+      dy += d; b.t += d; b.b += d;
+    }
+    L.el.style.marginLeft = dx + "px"; L.el.style.marginTop = dy + "px"; done.push(b);
+  });
+}
+function zoom(m, to, ms) {
+  cancelAnimationFrame(m.anim);
+  if (RM.matches || !ms) { m.set(to); return Promise.resolve(); }
+  const from = m.vb.slice(), t0 = performance.now();
+  return new Promise(res => {
+    const step = t => {
+      const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      m.set(from.map((v, i) => v + (to[i] - v) * e));
+      if (k < 1) m.anim = requestAnimationFrame(step); else res();
+    };
+    m.anim = requestAnimationFrame(step);
+  });
+}
+function paths(m, list, opt) {   // list: [{pts, color, dash}]
+  const g = m.svg.querySelector(".hl"); g.innerHTML = "";
+  m.svg.querySelector(".veil").setAttribute("opacity", opt.veil ?? .62);
+  list.forEach(p => {
+    const d = "M" + p.pts.map(q => q.join(" ")).join(" L");
+    for (const [col, wdt, dash] of [["#FFFFFF", 11, ""], [p.color, 6, p.dash || ""]]) {
+      const e = document.createElementNS(NS, "path");
+      e.setAttribute("d", d); e.setAttribute("fill", "none"); e.setAttribute("stroke", col);
+      e.setAttribute("stroke-width", wdt); e.setAttribute("stroke-linecap", "round"); e.setAttribute("stroke-linejoin", "round");
+      e.setAttribute("vector-effect", "non-scaling-stroke"); if (dash) e.setAttribute("stroke-dasharray", dash);
+      g.appendChild(e);
+    }
+  });
+  if (!RM.matches) { g.style.opacity = 0; g.animate([{opacity: 0}, {opacity: 1}], {duration: 350, fill: "forwards"}); }
+}
+function labels(m, list, color) {
+  m.labs.innerHTML = ""; m.labels = [];
+  list.forEach(L => {
+    const el = document.createElement("div"); el.className = "lab " + (L.d || "t");
+    el.style.color = L.color || color; el.innerHTML = `<span>${L.t}</span>`;
+    m.labs.appendChild(el); m.labels.push({...L, el});
+  });
+  place(m);
+}
+
+/* ---------- 1. guess ---------- */
+const FB = {
+  waste: "That was the old design: all 159.82 MW went to cooling water. In this design most of it is put back to work.",
+  reuse: "Right. Before the redesign all 159.82 MW went to cooling water. In this design most of it is put back to work."
+};
+document.querySelectorAll(".guess").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".guess").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("fb").textContent = FB[b.dataset.g]; $("fb").hidden = false; $("go").hidden = false; $("go").focus();
+});
+$("skip").onclick = () => startRoutes();
+$("go").onclick = () => startRoutes();
+let X = null, xState = "idle";
+
+function show(id) {
+  if (id !== "s-3d" && X) X.pause();
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
+  scrollTo({top: 0, behavior: "instant" in window ? "instant" : "auto"});
+}
+
+/* ---------- 2. the three routes ---------- */
+let map, map2, map3, map4, ri = 0, seq = 0, RL = [0, 1, 2], mode = "main";
+$("rsteps").innerHTML = D.heat.map(h => `<i style="background:${h.color}">${h.n}</i>`).join("");
+function startRoutes(list, m) { RL = list || [0, 1, 2]; mode = m || "main"; show("s-route"); map = map || makeMap($("map")); ri = 0; showRoute(); }
+async function showRoute() {
+  const h = D.heat[RL[ri]], my = ++seq, rem = mode === "rem", lastR = ri === RL.length - 1;
+  scrollTo(0, 0);
+  [...$("rsteps").children].forEach((e, i) => { e.hidden = !RL.includes(i); e.classList.toggle("on", i === RL[ri]); });
+  $("rk").textContent = rem ? `Remaining heat · ${ri + 1} of ${RL.length} · ${h.where}` : `Route ${h.n} of 3 · ${h.where}`; $("rk").style.color = h.ink;
+  $("rt").textContent = `${h.n}. ${h.name}`;
+  $("rv").innerHTML = `<span style="color:${h.ink}">${h.value}</span><small>${h.valueNote} · design estimate</small>`;
+  $("rx").textContent = h.text; $("rr").textContent = h.routeText + (h.key === "steam" ? " *Steam pressure preliminary." : "");
+  $("map").setAttribute("aria-label", h.routeText);
+  $("rb").textContent = ri || rem ? "← Back" : "← Question";
+  $("rn").textContent = !lastR ? "Next route →" : (rem ? "Find E-101A on Poster 77 →" : "See all three →");
+  paths(map, h.paths.map(p => ({pts: p, color: h.color, dash: "14 7"})), {});
+  const last = h.views.length - 1;
+  labels(map, [], h.ink);
+  if (RM.matches) { map.set(h.views[last]); labels(map, h.labels[last], h.ink); return; }
+  await zoom(map, h.views[0], 650); if (my !== seq) return;
+  labels(map, h.labels[0], h.ink);
+  if (last > 0) {
+    await new Promise(r => setTimeout(r, 1500)); if (my !== seq) return;
+    labels(map, [], h.ink); await zoom(map, h.views[last], 800); if (my !== seq) return;
+    labels(map, h.labels[last], h.ink);
+  }
+}
+$("rn").onclick = () => { if (ri < RL.length - 1) { ri++; showRoute(); } else if (mode === "rem") showFind(); else showClose(); };
+$("rb").onclick = () => { if (ri > 0) { ri--; showRoute(); } else { seq++; if (mode === "rem") open3d(); else show("s-intro"); } };
+
+/* ---------- 3. reveal ---------- */
+$("legend").innerHTML = D.heat.map(h => `<div><svg viewBox="0 0 44 14" aria-hidden="true"><line x1="2" y1="7" x2="42" y2="7" stroke="${h.color}" stroke-width="5" stroke-dasharray="9 5" stroke-linecap="round"/></svg>
+  <span><b>${h.n}. ${h.name}</b><br><span class="note">${h.where}</span></span><em style="color:${h.ink}">${h.value}</em></div>`).join("");
+function showClose() {
+  seq++; show("s-close"); map2 = map2 || makeMap($("map2"));
+  map2.set(D.img.slice());
+  paths(map2, D.heat.flatMap(h => h.paths.map(p => ({pts: p, color: h.color, dash: "14 7"}))), {veil: .5});
+  labels(map2, [{x: 1288, y: 1416, t: "1", d: "l", color: D.heat[0].ink}, {x: 1406, y: 1380, t: "2", d: "r", color: D.heat[1].ink},
+                {x: 2250, y: 2135, t: "3", d: "t", color: D.heat[2].ink}], "#000");
+}
+$("replay").onclick = $("f-replay").onclick = () => { document.querySelectorAll(".guess").forEach(x => x.removeAttribute("aria-pressed")); $("fb").hidden = true; $("go").hidden = true; show("s-intro"); };
+
+/* ---------- 3a. the exchanger E-101A: the 3D file loads only here; a still cutaway covers no-WebGL and reduced motion ---------- */
+function hasGL() { try { const c = document.createElement("canvas"); return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"))); } catch (e) { return false; } }
+function useStill(why) {
+  xState = "still"; if (X) X.pause();
+  const st = $("stage"); st.classList.add("still");
+  st.querySelectorAll("canvas,div").forEach(e => e.remove());
+  const im = new Image(); im.src = "e101a_cutaway.svg"; im.alt = ""; st.appendChild(im);
+  $("xopen").hidden = true; $("xturn").hidden = true; $("xagain-w").hidden = true;
+  $("xstill").textContent = why; $("xstill").hidden = false;
+}
+function open3d() {
+  show("s-3d");
+  if (xState === "3d") { X.resume(); return; }
+  if (xState !== "idle") return;
+  if (RM.matches) return useStill("Reduced motion is on, so this is a still picture of the cutaway.");
+  if (!hasGL()) return useStill("This phone can't show the 3D model, so this is a still picture of the cutaway.");
+  xState = "loading";
+  const sc = document.createElement("script"); sc.src = "exchanger3d.js"; sc.async = true;
+  const fail = () => useStill("The 3D model could not start, so this is a still picture of the cutaway.");
+  sc.onerror = fail;
+  sc.onload = () => {
+    try {
+      X = window.E101A.mount($("stage"), {
+        onYaw: y => { $("yaw").value = Math.round(((y * 180 / Math.PI) % 360 + 540) % 360 - 180); },
+        onFlowEnd: () => { $("xagain-w").hidden = false; },
+        onFail: fail
+      });
+    } catch (e) { return fail(); }
+    xState = "3d"; $("xmsg").remove(); $("xopen").disabled = false;
+  };
+  document.head.appendChild(sc);
+}
+$("to-3d").onclick = open3d;
+$("xopen").onclick = () => {
+  if (!X) return;
+  X.open(); $("xopen").hidden = true; $("xturn").hidden = false;
+  const r = $("stage").getBoundingClientRect(); if (r.top < 0) scrollBy(0, r.top - 8);
+};
+$("yaw").oninput = e => { if (X) X.setYaw(e.target.value * Math.PI / 180); };
+$("xagain").onclick = () => { $("xagain-w").hidden = true; if (X) X.replay(); };
+$("x-back").onclick = showClose;
+$("to-rem").onclick = () => startRoutes([1, 2], "rem");
+
+/* ---------- 3b. find E-101A on the printed poster ---------- */
+function showFind() {
+  seq++; show("s-find");
+  const im = $("pthumb"); if (!im.getAttribute("src")) im.src = "poster77_locator.png";
+  map4 = map4 || makeMap($("map4"));
+  map4.set([1130, 1250, 380, 300]);
+  paths(map4, D.heat[0].paths.map(p => ({pts: p, color: D.heat[0].color, dash: "14 7"})), {});
+  labels(map4, [{x: 1288, y: 1416, t: "E-101A · route 1 starts here", d: "b", color: D.heat[0].ink}], "#000");
+}
+$("f-home").onclick = showClose;
+
+/* ---------- 4. follow a molecule ---------- */
+let mi = 0;
+
+function showMol() {
+  const s = D.mol[mi];
+  scrollTo(0, 0);
+  $("mk").textContent = `Follow a molecule · step ${mi + 1} of ${D.mol.length}`;
+  $("mt").textContent = s.title; $("mx").textContent = s.text;
+  $("map3").setAttribute("aria-label", s.title + ". " + s.text);
+  const loop = s.n === 7 ? D.mol[0].paths : [];
+  paths(map3, [...loop.map(p => ({pts: p, color: "#B8733A"})), ...s.paths.map(p => ({pts: p, color: "#5C3A2A"}))], {veil: .55});
+  labels(map3, [], "#5C3A2A");
+  zoom(map3, s.view, 650);
+  $("mb").textContent = mi ? "← Back" : "← Routes"; $("mn").textContent = mi < D.mol.length - 1 ? "Next →" : "Back to the start ↺";
+}
+$("mn").onclick = () => { mi = (mi + 1) % D.mol.length; showMol(); };
+$("mb").onclick = () => { if (mi) { mi--; showMol(); } else showClose(); };
+$("m-home").onclick = showClose;
+
+/* ---------- 5. would you still build it ---------- */
+const NPV = {base: [5.44, "At the report price the plant is estimated to be worth 5.44 billion SAR today."],
+             low: [2.89, "At 20 % lower, the estimated value drops to 2.89 billion SAR, still above zero under the report's assumptions."]};
+let cur = 5.44;
+function setPrice(k) {
+  document.querySelectorAll(".price").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === k));
+  const [v, t] = NPV[k]; $("nv").textContent = t; $("bar").style.width = (v / 8 * 100) + "%";
+  const from = cur, t0 = performance.now(); cur = v;
+  const draw = x => $("npv").innerHTML = x.toFixed(2) + "<small>billion SAR</small>";
+  if (RM.matches) { draw(v); return; }
+  const step = t => { const k2 = Math.min(1, (t - t0) / 500); draw(from + (v - from) * k2); if (k2 < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+document.querySelectorAll(".price").forEach(b => b.onclick = () => setPrice(b.dataset.p));
+
+$("n-home").onclick = showClose;
+</script>
+</body>
+</html>
